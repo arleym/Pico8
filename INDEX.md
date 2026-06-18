@@ -13,6 +13,7 @@ terrain, built incrementally. Each folder is a complete, playable
 | 05 | [Movement](games/05-movement/) | Walk slopes and jump on a per-turn move budget before firing. |
 | 06 | [Full Arsenal (CPU)](games/06-ai-opponent/) | Single-player AI that simulates shots to aim, plus a 1P/2P menu. |
 | 07 | [Sudden Death](games/07-sudden-death/) | Rising-water sudden death + a cluster bomb that rains bomblets. |
+| 08 | [Jetpack](games/08-jetpack/) | A fuel-limited jetpack with air control — fly above the flood. |
 
 ## Shared engine notes
 - Terrain = spritesheet pixels (color 12 sky, else solid); blitted
