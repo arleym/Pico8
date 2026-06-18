@@ -21,7 +21,19 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
-## Recent changes (newest session)
+## Recent changes (newest session, pt 2)
+Backrooms (cart 10):
+- **12 floors** now (`nlev=12`).
+- **Exit hidden** unless in the current sight radius (`vis`) — no more
+  spotting `^` through the dark; items/crews were already view-only, so
+  now only the remembered terrain persists.
+- **Crews slow on the nest:** a hazmat crew on a mould tile skips ~half
+  its turns (`enemy_turn`), so spreading mould also slows the prey.
+- **Run timer + best:** counts `_update60` frames; the escape screen
+  shows `time M:SS` and a `best` persisted via `cartdata`
+  ("claude_backrooms_v1", slot 0). `tstr()` formats m:ss.
+
+## Recent changes (newest session, pt 1)
 Blobs carts 01-08, plus a merged Knulli gamelist:
 - **Team colours** → **orange (9) vs dark blue (1)** (`and 9 or 1`).
 - **Eye follows facing:** the blob's eye pixel uses `w.face` (the last

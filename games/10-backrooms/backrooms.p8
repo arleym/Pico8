@@ -39,12 +39,15 @@ pals={
 }
 
 function _init()
+ cartdata("claude_backrooms_v1")
+ best=dget(0)
  start_game()
 end
 
 function start_game()
  virul=2 biomass=0 nest=0
- nlev=8 lev=nlev won=false
+ nlev=12 lev=nlev won=false
+ frames=0 finalt=0
  msg="you wake in the deep dark..."
  init_sfx()
  gen_level()
@@ -194,6 +197,7 @@ function _update60()
   if btnp(4) or btnp(5) then start_game() end
   return
  end
+ frames+=1
  local acted=false
  local dx,dy=0,0
  if btnp(0) then dx=-1
@@ -281,6 +285,10 @@ function ascend()
  lev-=1
  if lev<1 then
   won=true
+  finalt=flr(frames/60)
+  if best==0 or finalt<best then
+   best=finalt dset(0,best)
+  end
   msg="you spill into reality. free!"
   sfx(5)
   return
@@ -295,14 +303,19 @@ end
 
 function enemy_turn()
  for m in all(mons) do
-  local md=abs(m.x-px)+abs(m.y-py)
-  if md<=m.sight then
-   flee(m)
-  elseif rnd()<0.4 then
-   local r=flr(rnd(4))
-   move_prey(m,
-    r==0 and 1 or (r==1 and -1 or 0),
-    r==2 and 1 or (r==3 and -1 or 0))
+  -- nest material is sticky: a crew
+  -- standing on mould skips ~half
+  -- its turns, so it moves slower.
+  if not (mould[m.x+m.y*w] and rnd()<0.5) then
+   local md=abs(m.x-px)+abs(m.y-py)
+   if md<=m.sight then
+    flee(m)
+   elseif rnd()<0.4 then
+    local r=flr(rnd(4))
+    move_prey(m,
+     r==0 and 1 or (r==1 and -1 or 0),
+     r==2 and 1 or (r==3 and -1 or 0))
+   end
   end
  end
 end
@@ -398,13 +411,16 @@ function _draw()
    end
   end
  end
- -- stairs up / exit (always shown;
- -- bright green at the entrance)
- local dx,dy=stx*ts-camx,sty*ts-camy
- local fc=lev==1 and 11 or 5
- rectfill(dx+1,dy+1,dx+6,dy+6,0)
- rect(dx+1,dy+1,dx+6,dy+6,fc)
- print("^",dx+3,dy+1,lev==1 and 11 or 7)
+ -- stairs up / exit: only when it's
+ -- in view (no peeking through the
+ -- dark). bright green at entrance.
+ if vis[stx+sty*w] then
+  local dx,dy=stx*ts-camx,sty*ts-camy
+  local fc=lev==1 and 11 or 5
+  rectfill(dx+1,dy+1,dx+6,dy+6,0)
+  rect(dx+1,dy+1,dx+6,dy+6,fc)
+  print("^",dx+3,dy+1,lev==1 and 11 or 7)
+ end
  -- material
  for it in all(items) do
   local g,c="*",11
@@ -465,12 +481,20 @@ function draw_ui()
 end
 
 function draw_win()
- rectfill(16,42,112,84,0)
- rect(16,42,112,84,11)
- print("escaped!",48,48,11)
- print("you spill into reality",20,58,10)
- print("nest size "..nest,38,68,7)
- print("\142 play again",38,77,6)
+ rectfill(14,38,114,90,0)
+ rect(14,38,114,90,11)
+ print("escaped into reality!",22,44,11)
+ print("nest size "..nest,40,54,7)
+ print("time "..tstr(finalt),40,62,10)
+ print("best "..(best>0 and tstr(best)
+  or "--:--"),40,70,6)
+ print("\142 play again",38,82,5)
+end
+
+-- seconds -> m:ss
+function tstr(s)
+ local ss=s%60
+ return flr(s/60)..":"..(ss<10 and "0" or "")..ss
 end
 function mksfx(i,s,ns)
  local b=0x3200+i*68
