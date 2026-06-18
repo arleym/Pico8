@@ -10,6 +10,7 @@ terrain, built incrementally. Each folder is a complete, playable
 | 02 | [Arsenal](games/02-arsenal/) | Adds a bouncing fuse grenade and a weapon-select UI. |
 | 03 | [Teams](games/03-teams/) | 3v3 across a 256-wide world with a scrolling follow-camera. |
 | 04 | [Procedural Worms](games/04-procedural/) | Midpoint-displacement terrain (new every match) + live aiming-arc preview. |
+| 05 | [Movement](games/05-movement/) | Walk slopes and jump on a per-turn move budget before firing. |
 
 ## Shared engine notes
 - Terrain = spritesheet pixels (color 12 sky, else solid); blitted
