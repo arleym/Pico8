@@ -32,10 +32,24 @@ See `NEXT.md` for status and where to resume.
 - Worms fall under gravity when terrain is removed beneath them; from
   cart 05 they can also walk slopes and jump/fly.
 
+## Screenshots
+Captured from the actual PICO-8 framebuffer (rendered headless, then
+encoded to PNG). See `screenshots/`:
+
+| | |
+|---|---|
+| ![Artillery Duel](screenshots/01-artillery-duel.png) | ![Procedural + aim arc](screenshots/04-procedural.png) |
+| 01 — Artillery Duel | 04 — Procedural terrain + aim-arc preview |
+| ![Title](screenshots/06-title.png) | ![Sudden Death](screenshots/07-sudden-death.png) |
+| 06 — Title / mode select | 07 — Cluster bomb + rising water |
+| ![Jetpack](screenshots/08-jetpack.png) | |
+| 08 — Jetpack flight | |
+
 ## Validation
 All 8 carts have been run in PICO-8 (the Raspberry Pi `pico8_64`
 build, headless via `-x` with the SDL dummy video/audio drivers).
 Every cart loads without syntax errors and plays a full simulated
-match to a winner with no runtime errors. Synthetic-input tests also
+match to a winner with no runtime errors. Synthetic-input tests
 confirm walking (x + budget) and the jetpack (rise + fuel burn)
-behave correctly. See `NEXT.md` for the exact repro recipe.
+behave correctly, and the framebuffer screenshots above confirm the
+visuals render as intended. See `NEXT.md` for the exact repro recipe.
