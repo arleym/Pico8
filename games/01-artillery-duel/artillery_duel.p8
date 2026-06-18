@@ -14,6 +14,7 @@ sky=12
 g=0.15
 
 function _init()
+ init_sfx()
  gen_terrain()
  worms={
   {x=24,team=0,hp=100,dead=false,vx=0,vy=0},
@@ -336,6 +337,20 @@ function draw_ui()
    34,58,wc)
   print("press z to replay",26,68,6)
  end
+end
+function mksfx(i,s,ns)
+ local b=0x3200+i*68
+ memset(b,0,68) poke(b+65,s)
+ for j=1,#ns do
+  local n=ns[j]
+  local v=n[1]+n[2]*64+n[3]*512+n[4]*4096
+  poke(b+(j-1)*2,v%256)
+  poke(b+(j-1)*2+1,flr(v/256))
+ end
+end
+function init_sfx()
+ mksfx(0,4,{{22,4,5,0},{30,4,5,0},{37,4,4,0}})
+ mksfx(1,5,{{34,6,6,3},{22,6,5,0},{12,6,4,0},{5,6,3,5}})
 end
 __gfx__
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

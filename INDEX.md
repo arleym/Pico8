@@ -3,7 +3,9 @@
 Carts 01-08 are a series of standalone turn-based artillery games
 (Worms-likes) with destructible terrain, built incrementally. Cart 09
 branches into a different genre — a procedural roguelike — reusing the
-same generation/grid/combat toolkit. Each folder is a complete,
+same generation/grid/combat toolkit. Cart 10 forks that roguelike into
+a Backrooms variant where you play the monster; cart 11 is a non-game
+sandbox for prototyping explosion effects. Each folder is a complete,
 playable `.p8` cart with its own README.
 
 | # | Game | Pitch |
@@ -17,10 +19,20 @@ playable `.p8` cart with its own README.
 | 07 | [Sudden Death](games/07-sudden-death/) | Rising-water sudden death + a cluster bomb that rains bomblets. |
 | 08 | [Jetpack](games/08-jetpack/) | A fuel-limited jetpack with air control — fly above the flood. |
 | 09 | [Deep Delver](games/09-roguelike/) | A genre change: procedural turn-based roguelike with FOV and bump combat. |
+| 10 | [Backrooms Bloom](games/10-backrooms/) | A Delver fork — *you're* the monster: a mould that hunts fleeing hazmat crews and spreads its nest through the yellow halls. |
+| 11 | [Explosion FX Lab](games/11-fx-explosion/) | Non-game sandbox: five variations of the Worms-style "flying pixels" terrain-debris blast. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.
 See `NEXT.md` for status and where to resume.
+
+## Camera (carts 03-08)
+The scrolling follow-camera now **holds on the explosion** for ~1.5s
+after a shot lands (and ~2s for the cluster bomb) before cutting to the
+next worm — previously it snapped straight back to the firer, so you
+couldn't read the result. `update_cam` records the projectile's x into
+`fx` each in-flight frame and, during the `boom` state, parks the
+camera there instead of on the current worm.
 
 ## Shared engine notes
 - **Carts 01-02**: terrain = spritesheet pixels (color 12 sky, else
@@ -34,6 +46,16 @@ See `NEXT.md` for status and where to resume.
   explode into craters with distance-falloff damage + knockback.
 - Worms fall under gravity when terrain is removed beneath them; from
   cart 05 they can also walk slopes and jump/fly.
+
+## Handheld export (Knulli / RG Cube XX)
+`dist/pico8/` holds all 11 carts exported as **`.p8.png`** with a
+gameplay frame baked into each cart's label and a namespaced display
+name (`RLE 01. Blob Artillery Duel` … `RLE 11. Explosion FX Lab`; the
+8 artillery games are the "Blob" set). It ships with a `gamelist.xml`
+(names + descriptions + thumbnails) and clean previews under
+`dist/pico8/images/`. Copy the folder's contents to `/roms/pico8/` on
+the device — see `dist/README.md`. Regenerate with
+`bash scripts/build_p8png.sh`.
 
 ## Screenshots
 Captured from the actual PICO-8 framebuffer (rendered headless, then

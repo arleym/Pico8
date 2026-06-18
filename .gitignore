@@ -1,4 +1,6 @@
 *.p8.png
+# ...except the handheld-ready exports under dist/ (the deliverable)
+!dist/pico8/*.p8.png
 
 # PICO-8 application (proprietary) and a scratch test harness
 pico-8/

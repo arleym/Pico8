@@ -19,6 +19,7 @@ sdturn=10
 jetfuel=55
 
 function _init()
+ init_sfx()
  vs_ai=true
  state="title"
 end
@@ -164,7 +165,9 @@ end
 function update_cam()
  local tx
  if state=="fly" and proj then
-  tx=proj.x
+  tx=proj.x fx=proj.x
+ elseif state=="boom" then
+  tx=fx or worms[turn].x
  else
   tx=worms[turn].x
  end
@@ -444,7 +447,7 @@ function dud()
  proj=nil
  booms={}
  state="boom"
- btime=16
+ btime=45
 end
 
 -- one explosion: crater +
@@ -484,7 +487,7 @@ function explode(x,y,r)
  booms={}
  do_blast(x,y,r)
  state="boom"
- btime=28
+ btime=90
  sfx(1)
 end
 
@@ -502,7 +505,7 @@ function cluster_blast(x,y)
   do_blast(ox,gy,7)
  end
  state="boom"
- btime=36
+ btime=120
  sfx(1)
 end
 
@@ -618,7 +621,7 @@ end
 function draw_title()
  cls(1)
  rectfill(0,12,127,30,3)
- print("worms: full arsenal",16,18,11)
+ print("blobs: full arsenal",16,18,11)
  print("turn-based artillery",18,38,7)
  local o1=vs_ai
  print((o1 and ">" or " ").." 1 player  (vs cpu)",
@@ -801,6 +804,20 @@ function draw_teamhp(team,x0)
    i+=1
   end
  end
+end
+function mksfx(i,s,ns)
+ local b=0x3200+i*68
+ memset(b,0,68) poke(b+65,s)
+ for j=1,#ns do
+  local n=ns[j]
+  local v=n[1]+n[2]*64+n[3]*512+n[4]*4096
+  poke(b+(j-1)*2,v%256)
+  poke(b+(j-1)*2+1,flr(v/256))
+ end
+end
+function init_sfx()
+ mksfx(0,4,{{22,4,5,0},{30,4,5,0},{37,4,4,0}})
+ mksfx(1,5,{{34,6,6,3},{22,6,5,0},{12,6,4,0},{5,6,3,5}})
 end
 __gfx__
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

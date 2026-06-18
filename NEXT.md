@@ -2,9 +2,10 @@
 
 ## Status
 All 6 backlog games are done and playable, plus 2 invented "beyond"
-carts. Each lives in `games/NN-name/` with its own README; `INDEX.md`
-is the catalog. The repo is git-initialized and every cart is
-committed separately.
+carts, a roguelike genre-change, and two requested follow-ons (a
+Backrooms fork + an explosion-fx sandbox). Each lives in
+`games/NN-name/` with its own README; `INDEX.md` is the catalog. The
+repo is git-initialized and every cart is committed separately.
 
 | # | Cart | State |
 |---|------|-------|
@@ -16,10 +17,60 @@ committed separately.
 | 06 | Full Arsenal (CPU) | done |
 | 07 | Sudden Death | done (beyond backlog) |
 | 08 | Jetpack | done (beyond backlog) |
+| 09 | Deep Delver | done (genre change) |
+| 10 | Backrooms Bloom | done (Delver fork) |
+| 11 | Explosion FX Lab | done (fx sandbox) |
+
+## Recent changes (later session)
+- **Sound, finally.** All carts that call `sfx()` now ship sound,
+  built at runtime by poking the SFX RAM at `0x3200` (`mksfx`/
+  `init_sfx`) instead of hand-authoring `__sfx__` hex — the note
+  bit-packing (`pitch + wave*64 + vol*512 + fx*4096`) was verified by
+  round-trip. Worms carts 01-08 get launch + explosion; Backrooms gets
+  a full set (bite/devour/pickup/bloom/climb/escape); the FX Lab gets a
+  boom on detonate.
+- **"Worms" → "Blobs"** in player-facing text: the menu title in
+  06/07/08 and the FX Lab's "classic blobs" mode (variable names like
+  `worms`/`draw_worm` left as-is — internal only).
+- **Backrooms reworked:** now a finite **climb to escape** — start on
+  floor 8 (deepest), ascend toward the entrance (floor 1) where hazmat
+  crews are densest (`prox()` difficulty), and climbing past floor 1
+  **escapes into reality = win** (with a win screen + restart). HUD
+  gained an **item count** (`itm`) and floor progress (`f N/8`). Hazmat
+  NPCs now draw on a **dark chip** for contrast on the yellow floor.
+- **dist rebuilt** for all the above (`scripts/build_p8png.sh`).
+
+## Recent changes (earlier session)
+- **Camera hold on explosion (carts 03-08).** `update_cam` now parks
+  the follow-camera at the blast (tracked in `fx`) during the `boom`
+  state instead of snapping to the current worm, and the boom hold was
+  lengthened (explosions 28→90 frames ≈1.5s, cluster 36→120, duds
+  16→45) so you can actually see the result before the next turn.
+- **Cart 10 (Backrooms Bloom):** forked from Deep Delver. You're the
+  mould; hazmat NPCs flee and never damage you (player-damage removed);
+  per-level yellow/blue/grey palettes; a `mould[]` nest layer + `bloom`
+  action (🅾️); score = nest size.
+- **Cart 11 (Explosion FX Lab):** standalone rig, 5 "flying pixels"
+  variations (🅾️ detonate, ❎ cycle). Debris colour is sampled from the
+  terrain that was blown out. Crater carving is incremental
+  (`carve_buf`) so repeated blasts stay fast.
+- **Handheld export (`dist/pico8/`):** all 11 carts as `.p8.png` with
+  baked-in gameplay labels + `RLE NN. …` names, a `gamelist.xml`, and
+  preview thumbnails, for Knulli / RG Cube XX (`/roms/pico8/`). Built
+  by `scripts/build_p8png.sh` (capture framebuffer → cart `__label__`,
+  set the title on the first two `--` lines, `pico8 -export`). `dist/`
+  has its own README; `.gitignore` keeps the global `*.p8.png` ignore
+  but un-ignores `dist/pico8/*.p8.png`.
 
 ## Verification status (done)
-All 8 carts have been run with the bundled Raspberry Pi build
-(`pico-8/pico8_64`, aarch64) and pass:
+Carts 10-11 were validated headless this session (same recipe below):
+both load clean; an input-driving harness exercised Backrooms
+move/consume/bloom/descend across a palette roll, the FX lab ran all 5
+variations to completion, and carts 03-05 were driven through the
+`boom` state to confirm the camera parks on `fx` (06-08 share the
+byte-identical `update_cam` but sit behind a title menu the auto-fire
+harness doesn't navigate). All 8 original carts have been run with the
+bundled Raspberry Pi build (`pico-8/pico8_64`, aarch64) and pass:
 - Load with no syntax errors; `_init` + first frame run cleanly.
 - Play a full simulated match to a winner with no runtime errors
   (all weapons, explosions, terrain carving, settling, turn

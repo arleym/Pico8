@@ -16,6 +16,7 @@ g=0.15
 weapons={"bazooka","grenade"}
 
 function _init()
+ init_sfx()
  gen_terrain()
  worms={}
  add_worm(24,0)
@@ -123,7 +124,9 @@ end
 function update_cam()
  local tx
  if state=="fly" and proj then
-  tx=proj.x
+  tx=proj.x fx=proj.x
+ elseif state=="boom" then
+  tx=fx or worms[turn].x
  else
   tx=worms[turn].x
  end
@@ -251,7 +254,7 @@ function dud()
  proj=nil
  boom=nil
  state="boom"
- btime=16
+ btime=45
 end
 
 function explode(x,y,r)
@@ -275,7 +278,7 @@ function explode(x,y,r)
  proj=nil
  boom={x=x,y=y,r=1,mr=r+1}
  state="boom"
- btime=28
+ btime=90
  sfx(1)
 end
 
@@ -499,6 +502,20 @@ function draw_teamhp(team,x0)
    i+=1
   end
  end
+end
+function mksfx(i,s,ns)
+ local b=0x3200+i*68
+ memset(b,0,68) poke(b+65,s)
+ for j=1,#ns do
+  local n=ns[j]
+  local v=n[1]+n[2]*64+n[3]*512+n[4]*4096
+  poke(b+(j-1)*2,v%256)
+  poke(b+(j-1)*2+1,flr(v/256))
+ end
+end
+function init_sfx()
+ mksfx(0,4,{{22,4,5,0},{30,4,5,0},{37,4,4,0}})
+ mksfx(1,5,{{34,6,6,3},{22,6,5,0},{12,6,4,0},{5,6,3,5}})
 end
 __gfx__
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
