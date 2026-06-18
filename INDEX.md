@@ -1,0 +1,16 @@
+# PICO-8 Worms-likes
+
+A series of standalone turn-based artillery games with destructible
+terrain, built incrementally. Each folder is a complete, playable
+`.p8` cart with its own README.
+
+| # | Game | Pitch |
+|---|------|-------|
+| 01 | [Artillery Duel](games/01-artillery-duel/) | Two worms, one bazooka, wind, destructible hills — the hot-seat MVP. |
+
+## Shared engine notes
+- Terrain = spritesheet pixels (color 12 sky, else solid); blitted
+  with `memcpy(0x6000,0x0000,0x2000)` each frame, carved with `sset`.
+- Projectiles step pixel-by-pixel, collide via `sget`, explode into
+  craters with distance-falloff damage + knockback.
+- Worms fall under gravity when terrain is removed beneath them.
