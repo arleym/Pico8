@@ -31,13 +31,26 @@ pico8/
      name but no art until you scrape — the gamelist removes that step.)
 
 ## Installing on Knulli
-1. Copy the **contents of `pico8/`** (the 11 `.p8.png` files, the
-   `gamelist.xml`, and the `images/` folder) into your PICO-8 roms
-   folder on the SD card — on Knulli/Batocera that's:
-   `/roms/pico8/`  (the system folder is `pico8`).
-2. Refresh the game list (Start ▸ *Quit* ▸ *Restart EmulationStation*,
-   or *Update gamelists*).
-3. The 11 carts appear as `RLE 01 …` → `RLE 11 …` with thumbnails.
+Copy into your PICO-8 roms folder on the SD card — on Knulli/Batocera
+that's `/roms/pico8/` (the system folder is `pico8`):
+
+1. The 11 **`.p8.png`** files (top level of `/roms/pico8/`).
+2. The **`images/`** folder (merge with any existing `images/`).
+3. The **gamelist.xml** — pick the one that matches your device:
+   - **Existing Knulli library** (you already have other carts +
+     play history): use **`../knulli-gamelist.xml`** — it's your
+     current device list with these 11 added, so nothing else is lost.
+     Copy it to `/roms/pico8/gamelist.xml`.
+   - **Fresh / pico8-only setup:** use `pico8/gamelist.xml` (just the
+     11 carts).
+4. Refresh the game list (Start ▸ *Quit* ▸ *Restart EmulationStation*,
+   or *Update gamelists*). The 11 carts appear as `RLE 01 …` →
+   `RLE 11 …` with thumbnails.
+
+> The merged `knulli-gamelist.xml` keeps your earlier hand-loaded
+> carts and the `rrle-*` reference versions; delete those entries (and
+> their files) whenever you want to declutter — the new ones are the
+> `RLE NN.` set.
 
 > If your PICO-8 setup expects raw `.p8` files instead of `.p8.png`,
 > the originals live in `../games/NN-name/`. The `.p8.png` files here

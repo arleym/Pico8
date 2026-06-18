@@ -85,6 +85,7 @@ function _update60()
   return
  end
  settle_worms()
+ fx_upd()
  if state=="aim" then
   aim_update()
  elseif state=="fly" then
@@ -159,6 +160,7 @@ function dud()
 end
 
 function explode(x,y)
+ fx_blast(x,y,11)
  carve(x,y,11)
  for w in all(worms) do
   if not w.dead then
@@ -200,7 +202,7 @@ function settle_worms()
    if w.vx!=0 then
     local nx=w.x+w.vx
     if not solid(nx,w.y-3) then
-     w.x=mid(2,nx,125)
+     w.x=nx
     else
      w.vx=0
     end
@@ -217,7 +219,7 @@ function settle_worms()
      w.y-=1
     end
    end
-   if w.y>132 then
+   if w.y>132 or w.x<0 or w.x>127 then
     w.hp=0 w.dead=true
    end
   end
@@ -261,22 +263,22 @@ function _draw()
   circfill(proj.x,proj.y,1,0)
   pset(proj.x,proj.y,8)
  end
- if state=="boom" and boom then
-  circfill(boom.x,boom.y,boom.r,7)
-  circfill(boom.x,boom.y,boom.r-2,9)
-  circ(boom.x,boom.y,boom.r,8)
-  boom.r=min(boom.r+1,boom.mr)
+ if state=="boom" and boom and boom.r<boom.mr then
+  circ(boom.x,boom.y,boom.r,7)
+  circfill(boom.x,boom.y,boom.r-2,boom.r%2<1 and 10 or 9)
+  boom.r+=2
  end
  if state=="aim" then draw_aim() end
+ fx_draw()
  draw_ui()
 end
 
 function draw_worm(w)
- local c=w.team==0 and 8 or 10
+ local c=w.team==0 and 9 or 1
  circfill(w.x,w.y-3,3,c)
  circfill(w.x,w.y-4,2,c)
  local d=w.team==0 and 1 or -1
- pset(w.x+d,w.y-4,0)
+ pset(w.x+(w.face or d),w.y-4,7)
  -- hp bar
  rectfill(w.x-5,w.y-13,w.x+5,w.y-11,1)
  rectfill(w.x-5,w.y-13,
@@ -307,21 +309,10 @@ function draw_ui()
   rectfill(34,122,34+power*60,124,
    power>0.8 and 8 or 11)
  end
- -- wind gauge
- print("wind",2,2,6)
- line(22,4,22,4,7)
- local wl=wind*130
- line(24,4,24+wl,4,12)
- if wind>0.01 then
-  line(24+wl,4,21+wl,3,12)
-  line(24+wl,4,21+wl,5,12)
- elseif wind<-0.01 then
-  line(24+wl,4,27+wl,3,12)
-  line(24+wl,4,27+wl,5,12)
- end
+ draw_wind(20,2)
  -- turn label
  local w=worms[turn]
- local tc=w.team==0 and 8 or 10
+ local tc=w.team==0 and 9 or 1
  print("p"..(w.team+1).." turn",
   90,2,tc)
  if not charging then
@@ -332,7 +323,7 @@ function draw_ui()
  if winner>=0 then
   rectfill(24,52,104,76,0)
   rect(24,52,104,76,7)
-  local wc=winner==0 and 8 or 10
+  local wc=winner==0 and 9 or 1
   print("player "..(winner+1).." wins!",
    34,58,wc)
   print("press z to replay",26,68,6)
@@ -351,6 +342,129 @@ end
 function init_sfx()
  mksfx(0,4,{{22,4,5,0},{30,4,5,0},{37,4,4,0}})
  mksfx(1,5,{{34,6,6,3},{22,6,5,0},{12,6,4,0},{5,6,3,5}})
+end
+-- wind gauge: "<"/">" arrows
+-- around the word; count=strength,
+-- side=which way it blows.
+function draw_wind(wx,wy)
+ print("wind",wx,wy,6)
+ local a=abs(wind)
+ local n=a<0.01 and 0 or (a<0.045 and 1 or (a<0.085 and 2 or 3))
+ if n>0 then
+  local s=""
+  if wind<0 then
+   for i=1,n do s=s.."<" end
+   print(s,wx-4-n*4,wy,7)
+  else
+   for i=1,n do s=s..">" end
+   print(s,wx+20,wy,7)
+  end
+ end
+end
+
+function tcol(x,y) return sget(x,y) end
+-- ported game 11 debris fx:
+-- each blast spawns a random
+-- one of the 5 variations.
+parts={}
+sparkr={5,5,2,4,8,9,10,7}
+smoker={1,1,5,5,6,6,13,7,7}
+function fx_emit(x,y,vx,vy,c,life,k)
+ if #parts>200 then return end
+ add(parts,{x=x,y=y,vx=vx,vy=vy,
+  c=c,life=life,ml=life,k=k})
+end
+function fx_pick(t) return t[1+flr(rnd(#t))] end
+function fx_blast(x,y,r)
+ local cols={}
+ for i=1,12 do
+  local a,d=rnd(),rnd(r)
+  local sx,sy=x+cos(a)*d,y+sin(a)*d
+  if solid(sx,sy) then add(cols,tcol(sx,sy)) end
+ end
+ if #cols==0 then cols={4,2,9} end
+ fx_spawn(1+flr(rnd(5)),x,y,r,cols)
+end
+function fx_spawn(m,x,y,r,cols)
+ if m==1 then
+  for i=1,40 do
+   local a=rnd(0.5) local s=0.6+rnd(3)
+   fx_emit(x,y,cos(a)*s,sin(a)*s,fx_pick(cols),26+rnd(24),"d")
+  end
+ elseif m==2 then
+  for i=1,20 do
+   local a=rnd(0.5) local s=0.8+rnd(2.6)
+   fx_emit(x,y,cos(a)*s,sin(a)*s,fx_pick(cols),50+rnd(30),"c")
+  end
+  fx_smoke(x,y,4)
+ elseif m==3 then
+  for i=1,28 do
+   local a=rnd() local s=0.4+rnd(2.4)
+   fx_emit(x,y,cos(a)*s,sin(a)*s,fx_pick({7,10,9,8}),14+rnd(14),"s")
+  end
+  fx_smoke(x,y,5)
+ elseif m==4 then
+  for i=1,36 do
+   local a=rnd() local s=1.4+rnd(1.6)
+   fx_emit(x,y,cos(a)*s,sin(a)*s,fx_pick(cols),22+rnd(18),"d")
+  end
+  fx_smoke(x,y,4)
+ else
+  for i=1,30 do
+   local a=rnd(0.5) local s=0.5+rnd(3)
+   fx_emit(x,y,cos(a)*s,sin(a)*s,fx_pick(cols),36+rnd(34),"c")
+  end
+  for i=1,12 do
+   local a=rnd() local s=0.3+rnd(1.8)
+   fx_emit(x,y,cos(a)*s,sin(a)*s,fx_pick({7,10,9}),10+rnd(10),"s")
+  end
+  fx_smoke(x,y,5)
+ end
+end
+function fx_smoke(x,y,n)
+ for i=1,n do
+  fx_emit(x+rnd(8)-4,y-rnd(4),rnd(0.6)-0.3,-0.3-rnd(0.5),7,36+rnd(26),"m")
+ end
+end
+function fx_upd()
+ for p in all(parts) do
+  p.life-=1
+  if p.k=="m" then
+   p.x+=p.vx p.y+=p.vy p.vx*=0.96
+  elseif p.k=="s" then
+   p.vy+=g*0.4 p.x+=p.vx p.y+=p.vy
+  elseif p.k=="c" then
+   p.vy+=g
+   if solid(p.x+p.vx,p.y) then p.vx=-p.vx*0.4 end
+   p.x+=p.vx
+   if solid(p.x,p.y+p.vy) then
+    p.vy=-p.vy*0.35 p.vx*=0.7
+    if abs(p.vy)<0.4 then p.vy=0 end
+   else p.y+=p.vy end
+  else
+   p.vy+=g p.x+=p.vx p.y+=p.vy
+   if solid(p.x,p.y) then p.life=0 end
+  end
+  if p.life<=0 or p.y>134 then del(parts,p) end
+ end
+end
+function fx_colr(p)
+ if p.k=="s" then return fx_ramp(sparkr,p.life,p.ml)
+ elseif p.k=="m" then return fx_ramp(smoker,p.life,p.ml)
+ elseif p.k=="d" and p.life<6 then return 5 end
+ return p.c
+end
+function fx_ramp(t,life,ml)
+ local i=1+flr((1-life/ml)*(#t-1))
+ return t[mid(i,1,#t)]
+end
+function fx_draw()
+ local cx=camx or 0
+ for p in all(parts) do
+  local c=fx_colr(p)
+  if p.k=="c" then rectfill(p.x-cx,p.y,p.x-cx+1,p.y+1,c)
+  else pset(p.x-cx,p.y,c) end
+ end
 end
 __gfx__
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

@@ -21,6 +21,42 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
+## Recent changes (newest session)
+Blobs carts 01-08, plus a merged Knulli gamelist:
+- **Team colours** → **orange (9) vs dark blue (1)** (`and 9 or 1`).
+- **Eye follows facing:** the blob's eye pixel uses `w.face` (the last
+  walked direction; falls back to team dir for the non-walking carts)
+  and is now white for contrast on the dark-blue blob.
+- **Explosion is "more like the Lab":** the persistent filled orange
+  boom circle is replaced by a brief expanding flash ring (`draw_boom`/
+  the booms loop now draw `circ`+hot-fill and stop once `r>=mr`); the
+  flying debris does the rest.
+- **Wind gauge** redone as text: `<`/`>` arrows around the word `WIND`
+  (1-3 by strength, on the side it blows). `draw_wind(wx,wy)`.
+- **dist/knulli-gamelist.xml**: the device gamelist merged so the 11
+  `RLE NN.` carts sit alongside the user's existing library + history
+  (39 games). `dist/pico8/gamelist.xml` stays the standalone 11-only.
+- dist rebuilt.
+
+## Recent changes (latest session)
+Blobs carts 01-08:
+- **Team colours** red/yellow → **green (11) vs cyan (12)** (`and 8 or
+  10` → `and 11 or 12` everywhere).
+- **Fall-off death:** the settle x-clamp is gone, so knockback can
+  carry a blob off the side; the death check now fires on `w.x<0`/
+  `>world` as well as the bottom (verified: a blob shoved to x=258 /
+  x=-4 dies).
+- **Wind gauge** is now a grey track (`draw_wind`) with an animated
+  lighter-grey flow whose length+scroll-speed show strength and whose
+  direction shows which way it blows (wind is ±0.12).
+- **Game 11 debris ported in:** every in-game blast now spawns a
+  **random one of the 5 Lab variations** (a shared `parts[]` system:
+  `fx_blast`/`fx_spawn`/`fx_upd`/`fx_draw`, debris colour sampled from
+  the terrain via per-cart `tcol` = `sget` for 01-02, `tpix` for
+  03-08; capped at 200 particles). The Lab itself (cart 11) is
+  unchanged.
+- dist rebuilt for all of the above.
+
 ## Recent changes (later session)
 - **Sound, finally.** All carts that call `sfx()` now ship sound,
   built at runtime by poking the SFX RAM at `0x3200` (`mksfx`/

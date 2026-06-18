@@ -1,0 +1,385 @@
+<?xml version="1.0"?>
+<gameList>
+    <game>
+        <path>./RLE 01. Blob Artillery Duel.p8.png</path>
+        <name>RLE 01. Blob Artillery Duel</name>
+        <desc>Two blobs, one bazooka, wind, destructible hills. The hot-seat 2-player MVP.</desc>
+        <image>./images/RLE 01. Blob Artillery Duel.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 02. Blob Arsenal.p8.png</path>
+        <name>RLE 02. Blob Arsenal</name>
+        <desc>Adds a bouncing fuse grenade and a weapon-select UI.</desc>
+        <image>./images/RLE 02. Blob Arsenal.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 03. Blob Teams.p8.png</path>
+        <name>RLE 03. Blob Teams</name>
+        <desc>3v3 across a 256-wide world with a scrolling follow-camera.</desc>
+        <image>./images/RLE 03. Blob Teams.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 04. Blob Procedural.p8.png</path>
+        <name>RLE 04. Blob Procedural</name>
+        <desc>Midpoint-displacement terrain, new every match, plus a live aiming-arc preview.</desc>
+        <image>./images/RLE 04. Blob Procedural.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 05. Blob Movement.p8.png</path>
+        <name>RLE 05. Blob Movement</name>
+        <desc>Walk slopes and jump on a per-turn move budget before firing.</desc>
+        <image>./images/RLE 05. Blob Movement.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 06. Blob Full Arsenal.p8.png</path>
+        <name>RLE 06. Blob Full Arsenal</name>
+        <desc>Single-player AI that simulates shots to aim, plus a 1P/2P menu.</desc>
+        <image>./images/RLE 06. Blob Full Arsenal.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 07. Blob Sudden Death.p8.png</path>
+        <name>RLE 07. Blob Sudden Death</name>
+        <desc>Rising-water sudden death plus a cluster bomb that rains bomblets.</desc>
+        <image>./images/RLE 07. Blob Sudden Death.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 08. Blob Jetpack.p8.png</path>
+        <name>RLE 08. Blob Jetpack</name>
+        <desc>A fuel-limited jetpack with air control. Fly above the flood.</desc>
+        <image>./images/RLE 08. Blob Jetpack.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 09. Deep Delver.p8.png</path>
+        <name>RLE 09. Deep Delver</name>
+        <desc>Procedural turn-based roguelike with field-of-view and bump combat.</desc>
+        <image>./images/RLE 09. Deep Delver.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 10. Backrooms Bloom.p8.png</path>
+        <name>RLE 10. Backrooms Bloom</name>
+        <desc>You are the monster: a mould deep in the Backrooms. Hunt the fleeing hazmat crews, spread your nest, and climb floor by floor to escape into reality.</desc>
+        <image>./images/RLE 10. Backrooms Bloom.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 11. Explosion FX Lab.p8.png</path>
+        <name>RLE 11. Explosion FX Lab</name>
+        <desc>A sandbox of five flying-pixels terrain-debris explosion variations.</desc>
+        <image>./images/RLE 11. Explosion FX Lab.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./backrooms01-0.p8.png</path>
+        <name>backrooms01-0.p8</name>
+        <playcount>4</playcount>
+        <lastplayed>20260615T161730</lastplayed>
+        <gametime>283</gametime>
+    </game>
+    <game id="415738">
+        <path>./picorace.png</path>
+        <name>Pico World Race</name>
+        <desc>Get in your supercar and take a trip around the world, testing your driving skills on challenging circuits against a host of opponents.</desc>
+        <image>./images/picorace-image.png</image>
+        <marquee>./images/picorace-marquee.png</marquee>
+        <thumbnail>./images/picorace-thumb.png</thumbnail>
+        <releasedate>20220207T000000</releasedate>
+        <developer>PAK9</developer>
+        <publisher>PAK9</publisher>
+        <genre>Racing, Driving</genre>
+        <players>1</players>
+        <md5>2deccf9837e7cda4d3aff4c7e565167b</md5>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093413" />
+    </game>
+    <game id="490355">
+        <path>./picodino.png</path>
+        <name>Pico Dino Easy Remix</name>
+        <image>./images/picodino-image.png</image>
+        <marquee>./images/picodino-marquee.png</marquee>
+        <thumbnail>./images/picodino-thumb.png</thumbnail>
+        <releasedate>20250305T000000</releasedate>
+        <developer>ARC</developer>
+        <publisher>ARC</publisher>
+        <players>1</players>
+        <md5>1662cc2291c5f2016769f387a94ae80b</md5>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093414" />
+    </game>
+    <game>
+        <path>./pico_backrooms-1.p8.png</path>
+        <name>pico_backrooms-1.p8</name>
+        <playcount>8</playcount>
+        <lastplayed>20260615T220937</lastplayed>
+        <md5>3704e1ee524a5de325a77fdb3286ca45</md5>
+        <gametime>2751</gametime>
+        <scrap name="ScreenScraper" date="20260617T093415" />
+    </game>
+    <game id="240615">
+        <path>./justoneboss.png</path>
+        <name>Just One Boss</name>
+        <desc>A boss fight against a charming opponent!
+Defeat the boss by collecting glowing tiles without losing all your hearts.
+Use the arrow keys to control your lil' bloop... that's it!</desc>
+        <image>./images/justoneboss-image.png</image>
+        <marquee>./images/justoneboss-marquee.png</marquee>
+        <thumbnail>./images/justoneboss-thumb.png</thumbnail>
+        <releasedate>20180212T000000</releasedate>
+        <developer>bridgs</developer>
+        <publisher>bridgs</publisher>
+        <genre>Puzzle</genre>
+        <players>1</players>
+        <md5>077d058187d8e5ccabc219c92e4dcc6c</md5>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093417" />
+    </game>
+    <game id="431663">
+        <path>./kalikan.png</path>
+        <name>Kalikan</name>
+        <desc>Kalikan is pushing the limits of ~virtual~ hardware.
+Control one of 3 1 ship(s) featuring two varied attack modes.
+Maintain your chain to compete for the highest scores.</desc>
+        <image>./images/kalikan-image.png</image>
+        <marquee>./images/kalikan-marquee.png</marquee>
+        <thumbnail>./images/kalikan-thumb.png</thumbnail>
+        <releasedate>20230708T000000</releasedate>
+        <developer>Louis Chapm</developer>
+        <publisher>Louis Chapm</publisher>
+        <genre>Shoot'em Up / Vertical</genre>
+        <players>1</players>
+        <playcount>1</playcount>
+        <lastplayed>20260613T191719</lastplayed>
+        <md5>a63aa670832f00a7afb4cadf0ce1da94</md5>
+        <gametime>38</gametime>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093418" />
+    </game>
+    <game id="240513">
+        <path>./picoracer.png</path>
+        <name>PICORACER-2048</name>
+        <desc>Wipeout inspired racing game!</desc>
+        <image>./images/picoracer-image.png</image>
+        <marquee>./images/picoracer-marquee.png</marquee>
+        <thumbnail>./images/picoracer-thumb.png</thumbnail>
+        <releasedate>20151106T000000</releasedate>
+        <developer>impbox</developer>
+        <publisher>impbox</publisher>
+        <genre>Racing, Driving</genre>
+        <players>1-2</players>
+        <md5>1c3d6cde7b4182d82c92a038cd8aef82</md5>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093419" />
+    </game>
+    <game>
+        <path>./splore/pathguard-1.p8.png</path>
+        <name>pathguard-1.p8</name>
+        <md5>d533bbef752ecc79b6f9cfbd79d24a34</md5>
+        <scrap name="ScreenScraper" date="20260617T093420" />
+    </game>
+    <game id="233997">
+        <path>./celeste.png</path>
+        <name>Celeste Classic</name>
+        <desc>A hardcore platformer by Matt Thorson and Noel Berry, made in 4 days.
+
+We used pretty much all our resources for this. 8186/8192 code, the entire spritemap, the entire map, and 63/64 sounds.
+
+(The original game that inspired the more fleshed out version of Celeste. You can find this game hidden inside the bigger one.)</desc>
+        <image>./images/celeste-image.png</image>
+        <marquee>./images/celeste-marquee.png</marquee>
+        <thumbnail>./images/celeste-thumb.png</thumbnail>
+        <releasedate>20151008T000000</releasedate>
+        <developer>Noel</developer>
+        <publisher>Noel Berry</publisher>
+        <genre>Platform / Run &amp; Jump</genre>
+        <family>Celeste</family>
+        <players>1</players>
+        <playcount>1</playcount>
+        <lastplayed>20260605T193256</lastplayed>
+        <md5>e4979af09426911c96228ceb2b8931ea</md5>
+        <gametime>65</gametime>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093423" />
+    </game>
+    <game id="480542">
+        <path>./Splore.png</path>
+        <name>Splore</name>
+        <desc>Splore is a graphical interface for exploring PICO-8 cartridges. You can use Splore to browse, search, and play cartridges published to the forum (BBS) directly over the Internet. You can also use Splore to navigate the cartridge storage area, with or without an Internet connection.</desc>
+        <image>./images/Splore-image.png</image>
+        <marquee>./images/Splore-marquee.png</marquee>
+        <thumbnail>./images/Splore-thumb.png</thumbnail>
+        <releasedate>20150401T000000</releasedate>
+        <developer>Lexaloffle</developer>
+        <publisher>Lexaloffle</publisher>
+        <genre>Various / Utilities</genre>
+        <players>1</players>
+        <favorite>true</favorite>
+        <playcount>2</playcount>
+        <lastplayed>20260615T163600</lastplayed>
+        <md5>d96abb866c67389bf2a7e403d694cb9f</md5>
+        <gametime>218</gametime>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093425" />
+    </game>
+    <game id="360784">
+        <path>./birdswithguns.png</path>
+        <name>Birds With Guns</name>
+        <desc>An Owl-some Roguelike Twin-Stick Shooter
+
+Are you ready to have a quacking time? Toucan play this egg-citing game right now! Made by an im-peck-able team of quail-ified developers, you're gonna have no egrets.
+
+Evil Robofox has captured all the birds to steal their eggs. The bird kingdom is counting on you to save them!</desc>
+        <image>./images/birdswithguns-image.png</image>
+        <marquee>./images/birdswithguns-marquee.png</marquee>
+        <thumbnail>./images/birdswithguns-thumb.png</thumbnail>
+        <releasedate>20211127T000000</releasedate>
+        <developer>Yolwoocle</developer>
+        <publisher>Yolwoocle</publisher>
+        <genre>Shooter</genre>
+        <players>1-2</players>
+        <playcount>1</playcount>
+        <lastplayed>20260615T134749</lastplayed>
+        <md5>dfb1e79c19e95dab1f7ef1ffa92c6a59</md5>
+        <gametime>11</gametime>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093426" />
+    </game>
+    <game>
+        <path>./sudden_death.p8</path>
+        <name>sudden_death</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T131030</lastplayed>
+        <gametime>90</gametime>
+    </game>
+    <game>
+        <path>./movement.p8</path>
+        <name>movement</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T130838</lastplayed>
+        <gametime>164</gametime>
+    </game>
+    <game>
+        <path>./fx_explosion.p8</path>
+        <name>fx_explosion</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T170732</lastplayed>
+        <gametime>3190</gametime>
+    </game>
+    <game>
+        <path>./backrooms.p8</path>
+        <name>backrooms</name>
+        <playcount>3</playcount>
+        <lastplayed>20260618T152550</lastplayed>
+        <gametime>816</gametime>
+    </game>
+    <game>
+        <path>./artillery_duel.p8</path>
+        <name>artillery_duel</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T150404</lastplayed>
+        <gametime>73</gametime>
+    </game>
+    <game id="232650">
+        <path>./12311.p8.png</path>
+        <name>Ennuigi</name>
+        <desc>Spend some time with a depressed, laconic Luigi as he chain smokes and wanders through a crumbling Mushroom Kingdom, ruminating on ontology, ethics, family, identity, and the mistakes he and his brother have made.</desc>
+        <image>./images/12311.p8-image.png</image>
+        <marquee>./images/12311.p8-marquee.png</marquee>
+        <thumbnail>./images/12311.p8-thumb.png</thumbnail>
+        <releasedate>20150805T000000</releasedate>
+        <developer>joshmillard</developer>
+        <publisher>joshmillard</publisher>
+        <genre>Simulation / Life</genre>
+        <players>1</players>
+        <playcount>1</playcount>
+        <lastplayed>20260618T145939</lastplayed>
+        <md5>e9d4f3f64979dd7bbbf95033647351c0</md5>
+        <gametime>71</gametime>
+        <lang>en</lang>
+        <scrap name="ScreenScraper" date="20260617T093421" />
+    </game>
+    <game>
+        <path>./rrle-1-artillery_duel.p8</path>
+        <name>rrle-1-artillery_duel</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171237</lastplayed>
+        <gametime>11</gametime>
+    </game>
+    <game>
+        <path>./rrle-11-backrooms.p8</path>
+        <name>rrle-11-backrooms</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171301</lastplayed>
+        <gametime>21</gametime>
+    </game>
+    <game>
+        <path>./rrle-11-fx_explosion.p8</path>
+        <name>rrle-11-fx_explosion</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171320</lastplayed>
+        <gametime>15</gametime>
+    </game>
+    <game>
+        <path>./rrle-6-ai_opponent.p8</path>
+        <name>rrle-6-ai_opponent</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171440</lastplayed>
+        <gametime>12</gametime>
+    </game>
+    <game>
+        <path>./rrle-2-arsenal.p8</path>
+        <name>rrle-2-arsenal</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171338</lastplayed>
+        <gametime>15</gametime>
+    </game>
+    <game>
+        <path>./rrle-3-teams.p8</path>
+        <name>rrle-3-teams</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171352</lastplayed>
+        <gametime>10</gametime>
+    </game>
+    <game>
+        <path>./rrle-4-procedural.p8</path>
+        <name>rrle-4-procedural</name>
+        <playcount>2</playcount>
+        <lastplayed>20260618T171410</lastplayed>
+        <gametime>24</gametime>
+    </game>
+    <game>
+        <path>./rrle-5-movement.p8</path>
+        <name>rrle-5-movement</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171423</lastplayed>
+        <gametime>10</gametime>
+    </game>
+    <game>
+        <path>./rrle-7-sudden_death.p8</path>
+        <name>rrle-7-sudden_death</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171454</lastplayed>
+        <gametime>11</gametime>
+    </game>
+    <game>
+        <path>./rrle-8-jetpack.p8</path>
+        <name>rrle-8-jetpack</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171511</lastplayed>
+        <gametime>11</gametime>
+    </game>
+    <game>
+        <path>./rrle-9-delver.p8</path>
+        <name>rrle-9-delver</name>
+        <playcount>1</playcount>
+        <lastplayed>20260618T171529</lastplayed>
+        <gametime>15</gametime>
+    </game>
+</gameList>

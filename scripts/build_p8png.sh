@@ -77,7 +77,7 @@ build_cart games/06-ai-opponent/ai_opponent.p8       "RLE 06. Blob Full Arsenal"
 build_cart games/07-sudden-death/sudden_death.p8     "RLE 07. Blob Sudden Death"    24 0 "Rising-water sudden death plus a cluster bomb that rains bomblets."
 build_cart games/08-jetpack/jetpack.p8               "RLE 08. Blob Jetpack"         24 0 "A fuel-limited jetpack with air control. Fly above the flood."
 build_cart games/09-roguelike/delver.p8              "RLE 09. Deep Delver"          24 0 "Procedural turn-based roguelike with field-of-view and bump combat."
-build_cart games/10-backrooms/backrooms.p8           "RLE 10. Backrooms Bloom"      24 0 "You are the monster: a mould that hunts fleeing hazmat crews and spreads its nest through the yellow halls."
+build_cart games/10-backrooms/backrooms.p8           "RLE 10. Backrooms Bloom"      24 0 "You are the monster: a mould deep in the Backrooms. Hunt the fleeing hazmat crews, spread your nest, and climb floor by floor to escape into reality."
 build_cart games/11-fx-explosion/fx_explosion.p8     "RLE 11. Explosion FX Lab"     20 1 "A sandbox of five flying-pixels terrain-debris explosion variations."
 
 printf '</gameList>\n' >> "$GL"

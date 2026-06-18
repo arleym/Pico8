@@ -43,7 +43,15 @@ camera there instead of on the current worm.
   window is blitted row-by-row, and an even-snapped camera follows
   the action.
 - Projectiles step pixel-by-pixel, collide against the terrain, and
-  explode into craters with distance-falloff damage + knockback.
+  explode into craters with distance-falloff damage + knockback. The
+  blast is a brief Lab-style flash ring plus **terrain-coloured
+  debris** — a random one of the five Game 11 explosion variations
+  (shared `parts[]`/`fx_*` system); the old filled "boom" circle is
+  gone.
+- Teams are **orange vs dark blue**; a blob knocked off the side or
+  bottom of the world dies; its eye follows the way it last walked
+  (`w.face`). The wind gauge prints `<`/`>` arrows around the word
+  WIND — count = strength, side = direction (`draw_wind`).
 - Worms fall under gravity when terrain is removed beneath them; from
   cart 05 they can also walk slopes and jump/fly.
 
