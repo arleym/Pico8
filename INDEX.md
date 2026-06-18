@@ -1,8 +1,10 @@
-# PICO-8 Worms-likes
+# PICO-8 games
 
-A series of standalone turn-based artillery games with destructible
-terrain, built incrementally. Each folder is a complete, playable
-`.p8` cart with its own README.
+Carts 01-08 are a series of standalone turn-based artillery games
+(Worms-likes) with destructible terrain, built incrementally. Cart 09
+branches into a different genre — a procedural roguelike — reusing the
+same generation/grid/combat toolkit. Each folder is a complete,
+playable `.p8` cart with its own README.
 
 | # | Game | Pitch |
 |---|------|-------|
@@ -14,6 +16,7 @@ terrain, built incrementally. Each folder is a complete, playable
 | 06 | [Full Arsenal (CPU)](games/06-ai-opponent/) | Single-player AI that simulates shots to aim, plus a 1P/2P menu. |
 | 07 | [Sudden Death](games/07-sudden-death/) | Rising-water sudden death + a cluster bomb that rains bomblets. |
 | 08 | [Jetpack](games/08-jetpack/) | A fuel-limited jetpack with air control — fly above the flood. |
+| 09 | [Deep Delver](games/09-roguelike/) | A genre change: procedural turn-based roguelike with FOV and bump combat. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.
@@ -42,8 +45,8 @@ encoded to PNG). See `screenshots/`:
 | 01 — Artillery Duel | 04 — Procedural terrain + aim-arc preview |
 | ![Title](screenshots/06-title.png) | ![Sudden Death](screenshots/07-sudden-death.png) |
 | 06 — Title / mode select | 07 — Cluster bomb + rising water |
-| ![Jetpack](screenshots/08-jetpack.png) | |
-| 08 — Jetpack flight | |
+| ![Jetpack](screenshots/08-jetpack.png) | ![Deep Delver](screenshots/09-roguelike.png) |
+| 08 — Jetpack flight | 09 — Deep Delver (roguelike) |
 
 ## Validation
 All 8 carts have been run in PICO-8 (the Raspberry Pi `pico8_64`
