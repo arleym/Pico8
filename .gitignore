@@ -1,1 +1,7 @@
 *.p8.png
+
+# PICO-8 application (proprietary) and a scratch test harness
+pico-8/
+license.txt
+pico-8_manual.txt
+_harness.p8

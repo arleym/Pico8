@@ -32,7 +32,10 @@ See `NEXT.md` for status and where to resume.
 - Worms fall under gravity when terrain is removed beneath them; from
   cart 05 they can also walk slopes and jump/fly.
 
-## Validation note
-PICO-8 itself was not available in the build environment, so carts
-were validated by code review and reasoning, not by running them.
-Run each in PICO-8 before relying on it (see `NEXT.md`).
+## Validation
+All 8 carts have been run in PICO-8 (the Raspberry Pi `pico8_64`
+build, headless via `-x` with the SDL dummy video/audio drivers).
+Every cart loads without syntax errors and plays a full simulated
+match to a winner with no runtime errors. Synthetic-input tests also
+confirm walking (x + budget) and the jetpack (rise + fuel burn)
+behave correctly. See `NEXT.md` for the exact repro recipe.

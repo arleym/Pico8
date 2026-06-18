@@ -17,16 +17,46 @@ committed separately.
 | 07 | Sudden Death | done (beyond backlog) |
 | 08 | Jetpack | done (beyond backlog) |
 
-## How to verify a cart
-Open the `.p8` in PICO-8 (`load games/08-jetpack/jetpack.p8`,
-`run`). I could not run PICO-8 in this environment, so carts were
-validated by re-reading and reasoning through the logic, not by
-execution. **First thing to do on resume: actually run each cart in
-PICO-8 and fix anything that misbehaves.** Likely spots to watch:
-- 4bpp terrain blit alignment (camera is snapped to even x on
-  purpose — see `draw`/`update_cam`).
-- Worm settle/landing snap on steep terrain.
-- AI shot search timing (one-shot brute force at turn start).
+## Verification status (done)
+All 8 carts have been run with the bundled Raspberry Pi build
+(`pico-8/pico8_64`, aarch64) and pass:
+- Load with no syntax errors; `_init` + first frame run cleanly.
+- Play a full simulated match to a winner with no runtime errors
+  (all weapons, explosions, terrain carving, settling, turn
+  rotation, AI, rising water, win detection).
+- Synthetic-input checks: jetpack rises and burns fuel; walking
+  moves and spends budget.
+
+### Repro recipe (headless)
+PICO-8 links SDL2; the env had none, so a local copy was staged
+without root:
+```sh
+cd /tmp/sdl
+apt-get download libsdl2-2.0-0 libsdl2-classic libxss1 \
+  libx11-6 libxext6 libxcb1 libxau6 libxdmcp6
+for d in *.deb; do dpkg-deb -x "$d" ext; done
+
+cd /home/arleym/dev/pico8claude
+export LD_LIBRARY_PATH=/tmp/sdl/ext/usr/lib/aarch64-linux-gnu:\
+/tmp/sdl/ext/usr/lib/aarch64-linux-gnu/sdl2-classic:\
+/tmp/sdl/ext/lib/aarch64-linux-gnu
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+chmod +x pico-8/pico8_64
+# errors print to stdout; game carts loop, so use a timeout
+timeout 6 ./pico-8/pico8_64 -x games/01-artillery-duel/artillery_duel.p8
+```
+To drive a whole match, write a harness cart at the repo root that
+`#include`s a game (relative path), captures `gi=_init` /
+`gupd=_update60` / `gdr=_draw`, then in its own `_init` loops calling
+`gupd()/gdr()` while forcing `fire()` on human turns and finally
+`exit(0)`. Override globals `btn`/`btnp` to inject input for
+movement/jetpack tests. `printh(...)` writes to stdout.
+
+### Still worth a human eyeball (visuals, not logic)
+- 4bpp terrain blit alignment (camera snaps to even x on purpose —
+  see `_draw`/`update_cam`).
+- Water overlay look, explosion/flame timing, HUD layout on a real
+  screen.
 
 ## Engine recap (shared across carts 03-08)
 - Terrain: 256×128 packed **4bpp buffer at `0x8000`**. `tpix`/`tset`
