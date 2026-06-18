@@ -15,9 +15,24 @@ terrain, built incrementally. Each folder is a complete, playable
 | 07 | [Sudden Death](games/07-sudden-death/) | Rising-water sudden death + a cluster bomb that rains bomblets. |
 | 08 | [Jetpack](games/08-jetpack/) | A fuel-limited jetpack with air control — fly above the flood. |
 
+The series escalates: 01-02 use a single-screen spritesheet terrain;
+03 onward switch to a wider 256px world in a packed-4bpp buffer.
+See `NEXT.md` for status and where to resume.
+
 ## Shared engine notes
-- Terrain = spritesheet pixels (color 12 sky, else solid); blitted
-  with `memcpy(0x6000,0x0000,0x2000)` each frame, carved with `sset`.
-- Projectiles step pixel-by-pixel, collide via `sget`, explode into
-  craters with distance-falloff damage + knockback.
-- Worms fall under gravity when terrain is removed beneath them.
+- **Carts 01-02**: terrain = spritesheet pixels (color 12 sky, else
+  solid), blitted with `memcpy(0x6000,0x0000,0x2000)` each frame and
+  carved with `sset`.
+- **Carts 03-08**: terrain = a 256×128 packed-4bpp buffer at `0x8000`
+  (`tpix`/`tset` helpers, even x = low nibble); the visible 128px
+  window is blitted row-by-row, and an even-snapped camera follows
+  the action.
+- Projectiles step pixel-by-pixel, collide against the terrain, and
+  explode into craters with distance-falloff damage + knockback.
+- Worms fall under gravity when terrain is removed beneath them; from
+  cart 05 they can also walk slopes and jump/fly.
+
+## Validation note
+PICO-8 itself was not available in the build environment, so carts
+were validated by code review and reasoning, not by running them.
+Run each in PICO-8 before relying on it (see `NEXT.md`).
