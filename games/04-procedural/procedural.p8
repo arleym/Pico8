@@ -1,0 +1,504 @@
+pico-8 cartridge // http://www.pico-8.com
+version 42
+__lua__
+-- procedural worms
+-- worms-like #4
+-- midpoint-displacement
+-- terrain (fresh each match)
+-- + live aiming-arc preview.
+-- by claude
+
+-- terrain = 256x128 packed
+-- 4bpp buffer at 0x8000.
+
+sky=12
+g=0.15
+weapons={"bazooka","grenade"}
+
+function _init()
+ gen_terrain()
+ worms={}
+ add_worm(24,0)
+ add_worm(232,1)
+ add_worm(56,0)
+ add_worm(200,1)
+ add_worm(88,0)
+ add_worm(168,1)
+ turn=1
+ state="aim"
+ a=0.12
+ power=0
+ charging=false
+ wsel=1
+ proj=nil
+ boom=nil
+ winner=-1
+ btime=0
+ camx=0
+ new_wind()
+ update_cam()
+end
+
+function add_worm(x,team)
+ add(worms,{
+  x=x,team=team,hp=100,
+  dead=false,vx=0,vy=0,
+  y=ground_y(x)-1
+ })
+end
+
+function new_wind()
+ wind=rnd(0.24)-0.12
+end
+
+-- terrain buffer helpers
+function tpix(x,y)
+ local b=peek(0x8000+y*128+flr(x/2))
+ if x%2==0 then return b%16 end
+ return flr(b/16)
+end
+
+function tset(x,y,c)
+ local ad=0x8000+y*128+flr(x/2)
+ local b=peek(ad)
+ if x%2==0 then
+  poke(ad,c+flr(b/16)*16)
+ else
+  poke(ad,b%16+c*16)
+ end
+end
+
+function mpd(h,l,r,d)
+ if r-l<2 then return end
+ local m=(l+r)\2
+ h[m]=(h[l]+h[r])/2+(rnd(2)-1)*d
+ mpd(h,l,m,d*0.55)
+ mpd(h,m,r,d*0.55)
+end
+
+function gen_terrain()
+ -- fill whole buffer with sky
+ memset(0x8000,sky+sky*16,16384)
+ -- 1d heightmap via midpoint
+ -- displacement, then smoothed
+ local h={}
+ h[0]=58+rnd(34)
+ h[256]=58+rnd(34)
+ mpd(h,0,256,40)
+ for pass=1,2 do
+  for x=1,255 do
+   h[x]=(h[x-1]+h[x]*2+h[x+1])/4
+  end
+ end
+ for x=0,255 do
+  local hy=flr(mid(18,h[x],120))
+  for y=hy,127 do
+   local c=3
+   if y<hy+2 then c=11
+   elseif y<hy+10 then c=4
+   else c=5 end
+   tset(x,y,c)
+  end
+ end
+end
+
+function ground_y(x)
+ for y=0,127 do
+  if tpix(x,y)!=sky then return y end
+ end
+ return 128
+end
+
+function solid(x,y)
+ x=flr(x) y=flr(y)
+ if x<0 or x>255 then return false end
+ if y<0 or y>127 then return false end
+ return tpix(x,y)!=sky
+end
+
+function dist(ax,ay,bx,by)
+ return sqrt((ax-bx)^2+(ay-by)^2)
+end
+
+function update_cam()
+ local tx
+ if state=="fly" and proj then
+  tx=proj.x
+ else
+  tx=worms[turn].x
+ end
+ camx=mid(0,tx-64,128)
+ camx=flr(camx/2)*2
+end
+
+-->8
+-- update
+
+function _update60()
+ if winner>=0 then
+  if btnp(4) then _init() end
+  return
+ end
+ settle_worms()
+ if state=="aim" then
+  aim_update()
+ elseif state=="fly" then
+  if proj.type=="nade" then
+   step_nade()
+  else
+   step_rocket()
+  end
+ elseif state=="boom" then
+  btime-=1
+  if btime<=0 then next_turn() end
+ end
+ update_cam()
+end
+
+function aim_update()
+ if btn(2) then a=min(a+0.004,0.245) end
+ if btn(3) then a=max(a-0.004,0.005) end
+ if btnp(0) then wsel=(wsel-2)%#weapons+1 end
+ if btnp(1) then wsel=wsel%#weapons+1 end
+ if btn(5) then
+  charging=true
+  power=min(power+0.015,1)
+ elseif charging then
+  fire()
+ end
+end
+
+function fire()
+ local w=worms[turn]
+ local dir=w.team==0 and 1 or -1
+ local spd=1+power*5
+ proj={
+  x=w.x+dir*5,
+  y=w.y-5,
+  vx=cos(a)*spd*dir,
+  vy=sin(a)*spd,
+  type="rocket"
+ }
+ if weapons[wsel]=="grenade" then
+  proj.type="nade"
+  proj.fuse=110
+ end
+ charging=false
+ power=0
+ state="fly"
+ sfx(0)
+end
+
+function step_rocket()
+ local n=max(ceil(max(
+  abs(proj.vx),abs(proj.vy))),1)
+ local dx,dy=proj.vx/n,proj.vy/n
+ for i=1,n do
+  proj.x+=dx
+  proj.y+=dy
+  if proj.y>129
+  or proj.x<-2 or proj.x>257 then
+   dud() return
+  end
+  if solid(proj.x,proj.y) then
+   explode(proj.x,proj.y,11) return
+  end
+  for w in all(worms) do
+   if not w.dead
+   and abs(w.x-proj.x)<4
+   and proj.y>w.y-7
+   and proj.y<w.y+1 then
+    explode(proj.x,proj.y,11) return
+   end
+  end
+ end
+ proj.vy+=g
+ proj.vx+=wind
+end
+
+function step_nade()
+ local n=max(ceil(max(
+  abs(proj.vx),abs(proj.vy))),1)
+ local dx,dy=proj.vx/n,proj.vy/n
+ for i=1,n do
+  if solid(proj.x+dx,proj.y) then
+   proj.vx=-proj.vx*0.5
+   dx=-dx*0.5
+  else
+   proj.x+=dx
+  end
+  if solid(proj.x,proj.y+dy) then
+   proj.vy=-proj.vy*0.5
+   dy=-dy*0.5
+   proj.vx*=0.85
+  else
+   proj.y+=dy
+  end
+  if proj.y>129
+  or proj.x<-2 or proj.x>257 then
+   dud() return
+  end
+ end
+ proj.vy+=g
+ proj.vx+=wind*0.6
+ proj.fuse-=1
+ if proj.fuse<=0 then
+  explode(proj.x,proj.y,14)
+ end
+end
+
+function dud()
+ proj=nil
+ boom=nil
+ state="boom"
+ btime=16
+end
+
+function explode(x,y,r)
+ carve(x,y,r)
+ local dr=r+6
+ for w in all(worms) do
+  if not w.dead then
+   local d=dist(w.x,w.y-3,x,y)
+   if d<dr then
+    local f=(dr-d)/dr
+    w.hp-=flr(f*50)
+    local k=f*4
+    w.vx=(w.x>=x and 1 or -1)*k
+    w.vy=-k*0.8-0.5
+    if w.hp<=0 then
+     w.hp=0 w.dead=true
+    end
+   end
+  end
+ end
+ proj=nil
+ boom={x=x,y=y,r=1,mr=r+1}
+ state="boom"
+ btime=28
+ sfx(1)
+end
+
+function carve(cx,cy,r)
+ local r2=r*r
+ for y=max(0,cy-r),min(127,cy+r) do
+  for x=max(0,cx-r),min(255,cx+r) do
+   if (x-cx)^2+(y-cy)^2<=r2 then
+    tset(x,y,sky)
+   end
+  end
+ end
+end
+
+function settle_worms()
+ for w in all(worms) do
+  if not w.dead then
+   if w.vx!=0 then
+    local nx=w.x+w.vx
+    if not solid(nx,w.y-3) then
+     w.x=mid(2,nx,253)
+    else
+     w.vx=0
+    end
+    w.vx*=0.8
+    if abs(w.vx)<0.1 then w.vx=0 end
+   end
+   if not solid(w.x,w.y+1) then
+    w.vy+=g
+    w.y+=w.vy
+   else
+    w.vy=0
+    while solid(w.x,w.y) and w.y>0 do
+     w.y-=1
+    end
+   end
+   if w.y>132 then
+    w.hp=0 w.dead=true
+   end
+  end
+ end
+end
+
+function next_turn()
+ local t0,t1=0,0
+ for w in all(worms) do
+  if not w.dead then
+   if w.team==0 then t0+=1
+   else t1+=1 end
+  end
+ end
+ if t0==0 or t1==0 then
+  winner=t0>0 and 0 or 1
+  return
+ end
+ -- next alive worm in order
+ for i=1,#worms do
+  turn=turn%#worms+1
+  if not worms[turn].dead then break end
+ end
+ state="aim"
+ a=0.12
+ power=0
+ charging=false
+ proj=nil
+ boom=nil
+ new_wind()
+end
+
+-->8
+-- draw
+
+function _draw()
+ -- blit visible terrain window
+ local sx0=camx\2
+ for y=0,127 do
+  memcpy(0x6000+y*64,
+   0x8000+y*128+sx0,64)
+ end
+ for w in all(worms) do
+  if not w.dead then draw_worm(w) end
+ end
+ draw_proj()
+ draw_boom()
+ if state=="aim" then
+  draw_arc()
+  draw_aim()
+ end
+ draw_ui()
+end
+
+-- dotted trajectory preview.
+-- integrates the real shot
+-- physics (angle/power/wind/
+-- gravity) for a capped range
+-- so it guides without fully
+-- solving the shot.
+function draw_arc()
+ local w=worms[turn]
+ local dir=w.team==0 and 1 or -1
+ local spd=1+power*5
+ local px=w.x+dir*5
+ local py=w.y-5
+ local vx=cos(a)*spd*dir
+ local vy=sin(a)*spd
+ local wnd=weapons[wsel]=="grenade"
+  and wind*0.6 or wind
+ for i=1,30 do
+  px+=vx py+=vy
+  vy+=g vx+=wnd
+  if py>128 or px<0 or px>255
+  or solid(px,py) then break end
+  if i%2==0 then
+   pset(px-camx,py,6)
+  end
+ end
+end
+
+function draw_worm(w)
+ local x=w.x-camx
+ if x<-6 or x>134 then return end
+ local y=w.y
+ local c=w.team==0 and 8 or 10
+ circfill(x,y-3,3,c)
+ circfill(x,y-4,2,c)
+ local d=w.team==0 and 1 or -1
+ pset(x+d,y-4,0)
+ rectfill(x-5,y-13,x+5,y-11,1)
+ rectfill(x-5,y-13,x-5+w.hp/10,y-11,11)
+ if worms[turn]==w and state=="aim" then
+  local ay=y-18+sin(time()/2)*1.5
+  for i=0,2 do
+   line(x-2+i,ay+i,x+2-i,ay+i,c)
+  end
+ end
+end
+
+function draw_proj()
+ if state!="fly" or not proj then
+  return
+ end
+ local x,y=proj.x-camx,proj.y
+ if proj.type=="nade" then
+  circfill(x,y,2,3)
+  pset(x,y-2,9)
+  if proj.fuse<40
+  and proj.fuse%8<4 then
+   circ(x,y,3,8)
+  end
+ else
+  circfill(x,y,1,0)
+  pset(x,y,8)
+ end
+end
+
+function draw_boom()
+ if state=="boom" and boom then
+  local x=boom.x-camx
+  circfill(x,boom.y,boom.r,7)
+  circfill(x,boom.y,boom.r-2,9)
+  circ(x,boom.y,boom.r,8)
+  boom.r=min(boom.r+1,boom.mr)
+ end
+end
+
+function draw_aim()
+ local w=worms[turn]
+ local x=w.x-camx
+ local d=w.team==0 and 1 or -1
+ local ex=x+cos(a)*d*17
+ local ey=w.y-3+sin(a)*17
+ line(x,w.y-3,ex,ey,7)
+ circfill(ex,ey,1,10)
+end
+
+function draw_ui()
+ -- team hp pips top-left
+ draw_teamhp(0,2)
+ draw_teamhp(1,108)
+ -- wind gauge
+ print("wind",50,2,6)
+ line(70,4,70,4,7)
+ local wl=wind*60
+ line(72,4,72+wl,4,12)
+ if abs(wind)>0.01 then
+  local s=wind>0 and -1 or 1
+  line(72+wl,4,72+wl+s*3,3,12)
+  line(72+wl,4,72+wl+s*3,5,12)
+ end
+ -- weapon + power
+ local wc2=wsel==2 and 11 or 9
+ print("<"..weapons[wsel]..">",2,122,wc2)
+ if charging then
+  rect(64,121,124,125,7)
+  rectfill(65,122,65+power*58,124,
+   power>0.8 and 8 or 11)
+ else
+  print("l/r:wpn",94,122,5)
+ end
+ -- win banner
+ if winner>=0 then
+  rectfill(24,52,104,76,0)
+  rect(24,52,104,76,7)
+  local wc=winner==0 and 8 or 10
+  print("team "..(winner+1).." wins!",
+   38,58,wc)
+  print("press z to replay",26,68,6)
+ end
+end
+
+function draw_teamhp(team,x0)
+ local i=0
+ for w in all(worms) do
+  if w.team==team then
+   local c=5
+   if not w.dead then
+    c=w.team==0 and 8 or 10
+   end
+   rectfill(x0+i*6,10,
+    x0+i*6+4,10+w.hp\10,c)
+   i+=1
+  end
+ end
+end
+__gfx__
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
