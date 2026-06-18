@@ -8,6 +8,7 @@ terrain, built incrementally. Each folder is a complete, playable
 |---|------|-------|
 | 01 | [Artillery Duel](games/01-artillery-duel/) | Two worms, one bazooka, wind, destructible hills — the hot-seat MVP. |
 | 02 | [Arsenal](games/02-arsenal/) | Adds a bouncing fuse grenade and a weapon-select UI. |
+| 03 | [Teams](games/03-teams/) | 3v3 across a 256-wide world with a scrolling follow-camera. |
 
 ## Shared engine notes
 - Terrain = spritesheet pixels (color 12 sky, else solid); blitted
