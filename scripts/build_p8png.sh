@@ -20,6 +20,9 @@ chmod +x "$PICO"
 LAB="$HOME/.lexaloffle/pico-8/carts/lab.p8l"
 
 rm -rf dist/pico8; mkdir -p dist/pico8/images
+# never-nuke locks itself via cartdata after one press; clear its save
+# so the capture shows the live button, not the "spent" dead screen.
+rm -f "$HOME/.lexaloffle/pico-8/cdata/claude_nevernuke.p8d.txt"
 GL=dist/pico8/gamelist.xml
 printf '<?xml version="1.0"?>\n<gameList>\n' > "$GL"
 
@@ -89,6 +92,7 @@ build_cart games/18-skill-bowling/skill_bowling.p8   "RLE 18. Skill Bowling"    
 build_cart games/19-drum-pads/drum_pads.p8           "RLE 19. Drum Pads"            12 0 "A grid of pads that play synth drum sounds: kit audition for a future looper."
 build_cart games/20-2048/g2048.p8                    "RLE 20. 2048 (8x8)"           12 0 "An 8x8 take on 2048: slide to merge equal tiles and double them."
 build_cart games/21-letter-merge/letter_merge.p8     "RLE 21. Letter Merge"         12 0 "2048 up the alphabet (a+a=b...) so a tile always fits one cell."
+build_cart games/22-never-nuke/never_nuke.p8         "RLE 22. Never Nuke"           20 1 "You run the button that launches every nuke. Your one job: never press it. Press it and the cart locks itself forever."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8
