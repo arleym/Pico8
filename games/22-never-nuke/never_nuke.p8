@@ -152,16 +152,17 @@ end
 
 function draw_over()
  cls(0)
- -- scorched, dead screen
- rectfill(0,0,127,127,0)
- -- faint trefoil ghost
- trefoil(64,52,26,1)
- print("you pressed the button.",18,84,red)
- print("game over.",44,96,dred)
+ -- scorched, dead screen with a big
+ -- radiation trefoil overhead
+ trefoil(64,40,32,dred)
+ trefoil(64,40,26,red)
+ print("game over",44,76,red)
+ print("you pressed the button.",18,90,7)
+ print("we all died.",40,98,7)
  if st=="locked" then
-  print("this launcher is spent.",18,112,5)
+  print("this launcher is spent.",18,114,5)
  else
-  print("there is no reset.",30,112,5)
+  print("there is no reset.",30,114,5)
  end
 end
 
