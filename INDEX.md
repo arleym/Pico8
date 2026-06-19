@@ -32,6 +32,7 @@ complete, playable `.p8` cart with its own README.
 | 19 | [Drum Pads](games/19-drum-pads/) | A grid of synth-drum pads — looper prototype step 1, to audition the kit. |
 | 20 | [2048 (8x8)](games/20-2048/) | The slide-and-merge puzzle on a big 8×8 board (overflow-safe number labels). |
 | 21 | [Letter Merge](games/21-letter-merge/) | 2048 up the alphabet (A+A=B…) so every tile fits one cell. |
+| 22 | [Never Nuke](games/22-never-nuke/) | One job: never press the giant 3D nuke button. Press it and the cart locks itself *forever* via `cartdata` — one play per install. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.
