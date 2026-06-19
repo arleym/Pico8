@@ -20,7 +20,10 @@ red=8
 dred=2  -- pico-8 "dark red"
 
 function _init()
- cartdata("rle_nevernuke")
+ -- disguised id: looks like a system
+ -- file so the "spent" save isn't
+ -- obvious to delete. (see readme)
+ cartdata("rle_biosbackup")
  init_sfx()
  -- 0 = launched (permanent)
  if dget(0)==1 then
