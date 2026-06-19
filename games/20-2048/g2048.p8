@@ -47,19 +47,21 @@ function slideline(l)
  for v in all(l) do
   if v!=0 then add(c,v) end
  end
- local r={} local i=1 local gain=0
+ local r={} local i=1 local gain=0 local mx=0
  while i<=#c do
   if i<#c and c[i]==c[i+1] then
-   add(r,c[i]+1) gain+=c[i]+1
+   local nv=c[i]+1
+   add(r,nv) gain+=nv
+   if nv>mx then mx=nv end
    i+=2
   else add(r,c[i]) i+=1 end
  end
  while #r<n do add(r,0) end
- return r,gain
+ return r,gain,mx
 end
 
 function move(dir)
- local mv=false local tg=0
+ local mv=false local tg=0 local mmax=0
  for k=0,n-1 do
   local idx={}
   for j=0,n-1 do
@@ -72,8 +74,9 @@ function move(dir)
   end
   local vals={}
   for ix in all(idx) do add(vals,grid[ix]) end
-  local r,gain=slideline(vals)
+  local r,gain,gmx=slideline(vals)
   tg+=gain
+  if gmx>mmax then mmax=gmx end
   for j=1,n do
    if grid[idx[j]]!=r[j] then mv=true end
    grid[idx[j]]=r[j]
@@ -82,7 +85,9 @@ function move(dir)
  if mv then
   score+=tg
   if best<score then best=score dset(0,best) end
-  sfx(tg>0 and 1 or 0)
+  -- stay silent until a merge makes a
+  -- 1024+ tile (exponent>=10).
+  if mmax>=10 then sfx(1) end
   addtile()
   if not canmove() then over=true sfx(2) end
  end
