@@ -21,6 +21,16 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
+## Recent changes (newest session, pt 8)
+- **Cart 20 2048 (8x8)** and **Cart 21 Letter Merge**: an 8x8
+  slide-merge puzzle (shared logic: `slideline`/`move`/`canmove`,
+  spawn-on-move, cartdata best). Numbers use overflow-safe labels
+  (plain / `k` / `m` / `2^n`, since PICO-8 caps ~32767 so never compute
+  2^level directly); the letter variant climbs A->Z so a tile is always
+  one char. Score = sum of merged levels (overflow-safe). All funcs in
+  one tab (no `-->8`) for `#include` capture.
+- dist rebuilt (21 carts); knulli-gamelist.xml = 49 games.
+
 ## Recent changes (newest session, pt 7)
 - **Cart 18 Skill Bowling** (fork of 16): sweeping aim you lock by
   timing 🅾️, then hold to charge power with a sweet spot — too much bores

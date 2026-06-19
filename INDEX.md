@@ -30,6 +30,8 @@ complete, playable `.p8` cart with its own README.
 | 17 | [Backrooms Character Lab](games/17-backrooms-lab/) | A viewer exploring bigger, more humanoid hazmat-crew designs vs the in-game glyphs. |
 | 18 | [Skill Bowling](games/18-skill-bowling/) | Bowling fork: timed sweeping aim + a power sweet-spot, momentum pin physics, 105-pin triangle. |
 | 19 | [Drum Pads](games/19-drum-pads/) | A grid of synth-drum pads — looper prototype step 1, to audition the kit. |
+| 20 | [2048 (8x8)](games/20-2048/) | The slide-and-merge puzzle on a big 8×8 board (overflow-safe number labels). |
+| 21 | [Letter Merge](games/21-letter-merge/) | 2048 up the alphabet (A+A=B…) so every tile fits one cell. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.

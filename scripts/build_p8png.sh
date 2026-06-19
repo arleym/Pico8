@@ -87,6 +87,8 @@ build_cart games/16-bowling/bowling.p8               "RLE 16. Ridiculous Bowling
 build_cart games/17-backrooms-lab/backrooms_lab.p8   "RLE 17. Backrooms Lab"        12 0 "A viewer for the Backrooms cast: bigger, more humanoid hazmat designs."
 build_cart games/18-skill-bowling/skill_bowling.p8   "RLE 18. Skill Bowling"        12 0 "Bowling with a timed sweeping aim and a power sweet-spot; chain-react the rack."
 build_cart games/19-drum-pads/drum_pads.p8           "RLE 19. Drum Pads"            12 0 "A grid of pads that play synth drum sounds: kit audition for a future looper."
+build_cart games/20-2048/g2048.p8                    "RLE 20. 2048 (8x8)"           12 0 "An 8x8 take on 2048: slide to merge equal tiles and double them."
+build_cart games/21-letter-merge/letter_merge.p8     "RLE 21. Letter Merge"         12 0 "2048 up the alphabet (a+a=b...) so a tile always fits one cell."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8

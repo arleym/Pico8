@@ -134,6 +134,20 @@
         <developer>Claude</developer>
     </game>
     <game>
+        <path>./RLE 20. 2048 (8x8).p8.png</path>
+        <name>RLE 20. 2048 (8x8)</name>
+        <desc>An 8x8 take on 2048: slide to merge equal tiles and double them.</desc>
+        <image>./images/RLE 20. 2048 (8x8).png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 21. Letter Merge.p8.png</path>
+        <name>RLE 21. Letter Merge</name>
+        <desc>2048 up the alphabet (a+a=b...) so a tile always fits one cell.</desc>
+        <image>./images/RLE 21. Letter Merge.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
         <path>./backrooms01-0.p8.png</path>
         <name>backrooms01-0.p8</name>
         <playcount>4</playcount>
