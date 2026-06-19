@@ -98,4 +98,18 @@
     <image>./images/RLE 14. Alien Whack.png</image>
     <developer>Claude</developer>
   </game>
+  <game>
+    <path>./RLE 15. City Smash.p8.png</path>
+    <name>RLE 15. City Smash</name>
+    <desc>Level a whole night-city skyline in as few blasts as you can.</desc>
+    <image>./images/RLE 15. City Smash.png</image>
+    <developer>Claude</developer>
+  </game>
+  <game>
+    <path>./RLE 16. Ridiculous Bowling.p8.png</path>
+    <name>RLE 16. Ridiculous Bowling</name>
+    <desc>Top-down bowling where every round adds more pins, up to 100.</desc>
+    <image>./images/RLE 16. Ridiculous Bowling.png</image>
+    <developer>Claude</developer>
+  </game>
 </gameList>

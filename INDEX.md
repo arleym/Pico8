@@ -25,6 +25,8 @@ complete, playable `.p8` cart with its own README.
 | 12 | [Clear It!](games/12-clear-it/) | Demolish a full screen of textured terrain in as few blasts as you can. |
 | 13 | [Alien Hunt](games/13-alien-hunt/) | Duck-Hunt with UFOs — blast the saucers before five drift past. |
 | 14 | [Alien Whack](games/14-alien-whack/) | Whack-a-mole with aliens popping from a hole grid; score against a 30s clock. |
+| 15 | [City Smash!](games/15-city-smash/) | Clear-It with a destructible night-city skyline — flatten every building. |
+| 16 | [Ridiculous Bowling](games/16-bowling/) | Top-down bowling; each round adds more pins (up to 100) for chain-reaction strikes. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.

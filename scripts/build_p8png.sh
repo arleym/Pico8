@@ -82,6 +82,8 @@ build_cart games/11-fx-explosion/fx_explosion.p8     "RLE 11. Explosion FX Lab" 
 build_cart games/12-clear-it/clear_it.p8             "RLE 12. Clear It"             12 0 "Blast the whole textured field away in as few hits as you can."
 build_cart games/13-alien-hunt/alien_hunt.p8         "RLE 13. Alien Hunt"           70 0 "Duck-Hunt with UFOs: blast the saucers before five drift past."
 build_cart games/14-alien-whack/alien_whack.p8       "RLE 14. Alien Whack"          70 0 "Whack-a-mole with aliens popping from holes; score in 30 seconds."
+build_cart games/15-city-smash/city_smash.p8         "RLE 15. City Smash"           12 0 "Level a whole night-city skyline in as few blasts as you can."
+build_cart games/16-bowling/bowling.p8               "RLE 16. Ridiculous Bowling"   12 0 "Top-down bowling where every round adds more pins, up to 100."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8

@@ -103,12 +103,24 @@ function gen_level()
  end
  local s=rooms[1]
  px=s.cx py=s.cy
+ levmould=0
  spread(px,py)
  local e=rooms[#rooms]
  stx=e.cx sty=e.cy
  mons={} items={}
  for i=2,#rooms do populate(rooms[i]) end
+ floorcount=0
+ for i=0,w*h-1 do
+  if map[i]==1 then floorcount+=1 end
+ end
  compute_fov()
+end
+
+-- the exit only opens once the
+-- whole floor is nest, or every
+-- hazmat crew is gone.
+function unlocked()
+ return levmould>=floorcount or #mons==0
 end
 
 function carve(a,b)
@@ -185,7 +197,7 @@ function spread(x,y)
  if iswall(x,y) then return end
  local i=x+y*w
  if not mould[i] then
-  mould[i]=true nest+=1
+  mould[i]=true nest+=1 levmould+=1
  end
 end
 
@@ -224,7 +236,10 @@ function try_player(dx,dy)
  spread(px,py)
  local it=item_at(nx,ny)
  if it then pickup(it) end
- if px==stx and py==sty then ascend() end
+ if px==stx and py==sty then
+  if unlocked() then ascend()
+  else msg="the door is sealed shut..." sfx(6) end
+ end
  return true
 end
 
@@ -416,10 +431,10 @@ function _draw()
  -- dark). bright green at entrance.
  if vis[stx+sty*w] then
   local dx,dy=stx*ts-camx,sty*ts-camy
-  local fc=lev==1 and 11 or 5
+  local up=unlocked()
   rectfill(dx+1,dy+1,dx+6,dy+6,0)
-  rect(dx+1,dy+1,dx+6,dy+6,fc)
-  print("^",dx+3,dy+1,lev==1 and 11 or 7)
+  rect(dx+1,dy+1,dx+6,dy+6,up and 11 or 8)
+  print(up and "^" or "x",dx+3,dy+1,up and 11 or 8)
  end
  -- material
  for it in all(items) do
@@ -472,7 +487,7 @@ function draw_ui()
  rectfill(0,0,127,6,0)
  print("bio"..biomass,1,1,11)
  print("nst"..nest,32,1,3)
- print("itm"..#items,64,1,10)
+ print("itm"..(#items+#mons),64,1,10)
  print("f"..lev.."/"..nlev,96,1,7)
  rectfill(0,121,127,127,0)
  print(msg,1,122,6)

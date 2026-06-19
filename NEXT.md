@@ -21,6 +21,18 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
+## Recent changes (newest session, pt 5)
+- **Backrooms** door now locks: the exit (`unlocked()`) only opens when
+  the floor is fully nested (`levmould>=floorcount`) OR all crews are
+  gone (`#mons==0`); locked exit draws red `x`, open draws green `^`.
+  Item HUD count now includes people (`#items+#mons`).
+- **Cart 15 City Smash** — Clear-It variant; `bake_city` draws a
+  destructible skyline (cartdata "claude_citysmash").
+- **Cart 16 Ridiculous Bowling** — top-down, pins grow 10→100 per round
+  with chain-reaction collisions (cartdata "claude_bowling").
+- Both in build script + dist (16 carts) + knulli gamelist (44 games);
+  READMEs added.
+
 ## Recent changes (newest session, pt 4)
 Three new arcade toys on the Game 11 explosion engine (shared
 `/tmp`-style block: `boom`/`spawn`/`upd_fx`/`draw_fx`/`mksfx`, each
