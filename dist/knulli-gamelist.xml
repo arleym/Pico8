@@ -120,6 +120,20 @@
         <developer>Claude</developer>
     </game>
     <game>
+        <path>./RLE 18. Skill Bowling.p8.png</path>
+        <name>RLE 18. Skill Bowling</name>
+        <desc>Bowling with a timed sweeping aim and a power sweet-spot; chain-react the rack.</desc>
+        <image>./images/RLE 18. Skill Bowling.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 19. Drum Pads.p8.png</path>
+        <name>RLE 19. Drum Pads</name>
+        <desc>A grid of pads that play synth drum sounds: kit audition for a future looper.</desc>
+        <image>./images/RLE 19. Drum Pads.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
         <path>./backrooms01-0.p8.png</path>
         <name>backrooms01-0.p8</name>
         <playcount>4</playcount>

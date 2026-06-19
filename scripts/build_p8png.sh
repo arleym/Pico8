@@ -85,6 +85,8 @@ build_cart games/14-alien-whack/alien_whack.p8       "RLE 14. Alien Whack"      
 build_cart games/15-city-smash/city_smash.p8         "RLE 15. City Smash"           12 0 "Level a whole night-city skyline in as few blasts as you can."
 build_cart games/16-bowling/bowling.p8               "RLE 16. Ridiculous Bowling"   12 0 "Top-down bowling where every round adds more pins, up to 100."
 build_cart games/17-backrooms-lab/backrooms_lab.p8   "RLE 17. Backrooms Lab"        12 0 "A viewer for the Backrooms cast: bigger, more humanoid hazmat designs."
+build_cart games/18-skill-bowling/skill_bowling.p8   "RLE 18. Skill Bowling"        12 0 "Bowling with a timed sweeping aim and a power sweet-spot; chain-react the rack."
+build_cart games/19-drum-pads/drum_pads.p8           "RLE 19. Drum Pads"            12 0 "A grid of pads that play synth drum sounds: kit audition for a future looper."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8

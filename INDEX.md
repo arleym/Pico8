@@ -28,6 +28,8 @@ complete, playable `.p8` cart with its own README.
 | 15 | [City Smash!](games/15-city-smash/) | Clear-It with a destructible night-city skyline — flatten every building. |
 | 16 | [Ridiculous Bowling](games/16-bowling/) | Top-down bowling; each round adds more pins (up to 100) for chain-reaction strikes. |
 | 17 | [Backrooms Character Lab](games/17-backrooms-lab/) | A viewer exploring bigger, more humanoid hazmat-crew designs vs the in-game glyphs. |
+| 18 | [Skill Bowling](games/18-skill-bowling/) | Bowling fork: timed sweeping aim + a power sweet-spot, momentum pin physics, 105-pin triangle. |
+| 19 | [Drum Pads](games/19-drum-pads/) | A grid of synth-drum pads — looper prototype step 1, to audition the kit. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.

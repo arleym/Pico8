@@ -21,6 +21,19 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
+## Recent changes (newest session, pt 7)
+- **Cart 18 Skill Bowling** (fork of 16): sweeping aim you lock by
+  timing 🅾️, then hold to charge power with a sweet spot — too much bores
+  straight through (fewer), too little stalls (verified: 0.1→11,
+  0.55→21 peak, 1.0→~19 of 42). Pins use momentum transfer + friction
+  (physics cascade, not instant pops); top rack is a complete 105-pin
+  triangle.
+- **Cart 19 Drum Pads**: 4×2 grid of synth drum voices (kick/snare/hat/
+  o-hat/tom/clap/bell/crash via `mksfx`), selector + hit. Prototype for
+  a future looper. (NB: a `-->8` tab in an `#include`d cart broke the
+  label capture — keep helper funcs in the main tab.)
+- dist rebuilt (19 carts); knulli-gamelist.xml = 47 games.
+
 ## Recent changes (newest session, pt 6)
 - **Backrooms roar:** ❎ (X) plays a cycling creature screech (sfx 7/8/9,
   noise/phaser with pitch slides) + an expanding ring pulse; free
