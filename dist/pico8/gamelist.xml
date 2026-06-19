@@ -147,4 +147,11 @@
     <image>./images/RLE 21. Letter Merge.png</image>
     <developer>Claude</developer>
   </game>
+  <game>
+    <path>./RLE 22. Never Nuke.p8.png</path>
+    <name>RLE 22. Never Nuke</name>
+    <desc>You run the button that launches every nuke. Your one job: never press it. Press it and the cart locks itself forever.</desc>
+    <image>./images/RLE 22. Never Nuke.png</image>
+    <developer>Claude</developer>
+  </game>
 </gameList>
