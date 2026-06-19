@@ -13,7 +13,7 @@ n=8
 tcols={6,7,10,9,8,14,12,11,3,15,4,13}
 
 function _init()
- cartdata("claude_let2048")
+ cartdata("rle_let2048")
  best=dget(0)
  init_sfx()
  start()

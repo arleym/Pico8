@@ -12,7 +12,7 @@ __lua__
 bands={4,15,9,5,2}
 
 function _init()
- cartdata("claude_clearit")
+ cartdata("rle_clearit")
  best=dget(0)
  init_sfx()
  start()

@@ -27,11 +27,11 @@ SHOOT mode and the rest are unchanged from game 07.
 - **Air control**: once airborne you steer horizontally (±0.12/frame
   up to 1.6) with light air friction, so flying feels deliberate.
 - **Two move gauges** in the HUD — "walk" (budget) and "jet" (fuel) —
-  plus a flickering thruster flame under the active worm while it
+  plus a flickering thruster flame under the active blob while it
   burns.
 
 ## Synergy
-Because game 07's flood drowns any worm below the surface at the
+Because game 07's flood drowns any blob below the surface at the
 start of its turn, the jetpack is the natural escape: spend fuel to
 perch on a peak above the water cap.
 

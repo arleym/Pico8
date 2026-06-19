@@ -12,7 +12,7 @@ __lua__
 shipcols={6,13,14,3,12}
 
 function _init()
- cartdata("claude_alienhunt")
+ cartdata("rle_alienhunt")
  best=dget(0)
  init_sfx()
  state="title" infinite=false

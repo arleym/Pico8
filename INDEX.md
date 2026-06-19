@@ -11,10 +11,10 @@ complete, playable `.p8` cart with its own README.
 
 | # | Game | Pitch |
 |---|------|-------|
-| 01 | [Artillery Duel](games/01-artillery-duel/) | Two worms, one bazooka, wind, destructible hills — the hot-seat MVP. |
+| 01 | [Artillery Duel](games/01-artillery-duel/) | Two blobs, one bazooka, wind, destructible hills — the hot-seat MVP. |
 | 02 | [Arsenal](games/02-arsenal/) | Adds a bouncing fuse grenade and a weapon-select UI. |
 | 03 | [Teams](games/03-teams/) | 3v3 across a 256-wide world with a scrolling follow-camera. |
-| 04 | [Procedural Worms](games/04-procedural/) | Midpoint-displacement terrain (new every match) + live aiming-arc preview. |
+| 04 | [Procedural Blobs](games/04-procedural/) | Midpoint-displacement terrain (new every match) + live aiming-arc preview. |
 | 05 | [Movement](games/05-movement/) | Walk slopes and jump on a per-turn move budget before firing. |
 | 06 | [Full Arsenal (CPU)](games/06-ai-opponent/) | Single-player AI that simulates shots to aim, plus a 1P/2P menu. |
 | 07 | [Sudden Death](games/07-sudden-death/) | Rising-water sudden death + a cluster bomb that rains bomblets. |
@@ -41,10 +41,10 @@ See `NEXT.md` for status and where to resume.
 ## Camera (carts 03-08)
 The scrolling follow-camera now **holds on the explosion** for ~1.5s
 after a shot lands (and ~2s for the cluster bomb) before cutting to the
-next worm — previously it snapped straight back to the firer, so you
+next blob — previously it snapped straight back to the firer, so you
 couldn't read the result. `update_cam` records the projectile's x into
 `fx` each in-flight frame and, during the `boom` state, parks the
-camera there instead of on the current worm.
+camera there instead of on the current blob.
 
 ## Shared engine notes
 - **Carts 01-02**: terrain = spritesheet pixels (color 12 sky, else
@@ -64,7 +64,7 @@ camera there instead of on the current worm.
   bottom of the world dies; its eye follows the way it last walked
   (`w.face`). The wind gauge prints `<`/`>` arrows around the word
   WIND — count = strength, side = direction (`draw_wind`).
-- Worms fall under gravity when terrain is removed beneath them; from
+- Blobs fall under gravity when terrain is removed beneath them; from
   cart 05 they can also walk slopes and jump/fly.
 
 ## Handheld export (Knulli / RG Cube XX)

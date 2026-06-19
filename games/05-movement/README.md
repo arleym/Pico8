@@ -1,6 +1,6 @@
 # 05 — Movement
 
-Worms can finally move. Walk along the terrain, climb slopes, hop
+Blobs can finally move. Walk along the terrain, climb slopes, hop
 over gaps, then line up your shot — all on a per-turn move budget.
 
 ## Concept
@@ -23,7 +23,7 @@ shoot mode and let fly.
 
 ## What's new vs 04
 - **Walking with slope collision**: `try_walk` scans for a foothold
-  within ±3px of the current foot height, so worms smoothly follow
+  within ±3px of the current foot height, so blobs smoothly follow
   rolling terrain, step up gentle rises, and are blocked by walls
   taller than 3px.
 - **Jumping**: a real ballistic hop integrated by the shared physics

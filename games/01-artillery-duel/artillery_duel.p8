@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
 -- artillery duel
--- a worms-like mvp
+-- a blobs-like mvp
 -- by claude
 
 -- terrain lives in the
@@ -16,11 +16,11 @@ g=0.15
 function _init()
  init_sfx()
  gen_terrain()
- worms={
+ blobs={
   {x=24,team=0,hp=100,dead=false,vx=0,vy=0},
   {x=104,team=1,hp=100,dead=false,vx=0,vy=0}
  }
- for w in all(worms) do
+ for w in all(blobs) do
   w.y=ground_y(w.x)-1
  end
  turn=1
@@ -84,7 +84,7 @@ function _update60()
   if btnp(4) then _init() end
   return
  end
- settle_worms()
+ settle_blobs()
  fx_upd()
  if state=="aim" then
   aim_update()
@@ -108,7 +108,7 @@ function aim_update()
 end
 
 function fire()
- local w=worms[turn]
+ local w=blobs[turn]
  local dir=w.team==0 and 1 or -1
  local spd=1+power*5
  proj={
@@ -139,7 +139,7 @@ function step_proj()
   if solid(proj.x,proj.y) then
    explode(proj.x,proj.y) return
   end
-  for w in all(worms) do
+  for w in all(blobs) do
    if not w.dead
    and abs(w.x-proj.x)<4
    and proj.y>w.y-7
@@ -162,7 +162,7 @@ end
 function explode(x,y)
  fx_blast(x,y,11)
  carve(x,y,11)
- for w in all(worms) do
+ for w in all(blobs) do
   if not w.dead then
    local d=dist(w.x,w.y-3,x,y)
    if d<17 then
@@ -195,8 +195,8 @@ function carve(cx,cy,r)
  end
 end
 
-function settle_worms()
- for w in all(worms) do
+function settle_blobs()
+ for w in all(blobs) do
   if not w.dead then
    -- horizontal knockback
    if w.vx!=0 then
@@ -228,7 +228,7 @@ end
 
 function next_turn()
  local t0,t1=0,0
- for w in all(worms) do
+ for w in all(blobs) do
   if not w.dead then
    if w.team==0 then t0+=1
    else t1+=1 end
@@ -238,9 +238,9 @@ function next_turn()
   winner=t0>0 and 0 or 1
   return
  end
- turn=turn%#worms+1
- if worms[turn].dead then
-  turn=turn%#worms+1
+ turn=turn%#blobs+1
+ if blobs[turn].dead then
+  turn=turn%#blobs+1
  end
  state="aim"
  a=0.12
@@ -256,8 +256,8 @@ end
 
 function _draw()
  memcpy(0x6000,0x0000,0x2000)
- for w in all(worms) do
-  if not w.dead then draw_worm(w) end
+ for w in all(blobs) do
+  if not w.dead then draw_blob(w) end
  end
  if state=="fly" and proj then
   circfill(proj.x,proj.y,1,0)
@@ -273,7 +273,7 @@ function _draw()
  draw_ui()
 end
 
-function draw_worm(w)
+function draw_blob(w)
  local c=w.team==0 and 9 or 1
  circfill(w.x,w.y-3,3,c)
  circfill(w.x,w.y-4,2,c)
@@ -284,7 +284,7 @@ function draw_worm(w)
  rectfill(w.x-5,w.y-13,
   w.x-5+w.hp/10,w.y-11,11)
  -- active marker (bobbing arrow)
- if worms[turn]==w
+ if blobs[turn]==w
  and state=="aim" then
   local ay=w.y-18+sin(time()/2)*1.5
   for i=0,2 do
@@ -294,7 +294,7 @@ function draw_worm(w)
 end
 
 function draw_aim()
- local w=worms[turn]
+ local w=blobs[turn]
  local d=w.team==0 and 1 or -1
  local ex=w.x+cos(a)*d*17
  local ey=w.y-3+sin(a)*17
@@ -311,7 +311,7 @@ function draw_ui()
  end
  draw_wind(20,2)
  -- turn label
- local w=worms[turn]
+ local w=blobs[turn]
  local tc=w.team==0 and 9 or 1
  print("p"..(w.team+1).." turn",
   90,2,tc)

@@ -158,7 +158,7 @@ function spawn(m,x,y,r,cols)
     pick(cols),24+rnd(20),"dirt")
   end
   smoke(x,y,5)
- else -- classic worms
+ else -- classic worms-style
   for i=1,36 do
    local a=rnd(0.5)
    local s=0.5+rnd(3.2)

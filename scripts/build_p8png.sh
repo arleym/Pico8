@@ -22,7 +22,7 @@ LAB="$HOME/.lexaloffle/pico-8/carts/lab.p8l"
 rm -rf dist/pico8; mkdir -p dist/pico8/images
 # never-nuke locks itself via cartdata after one press; clear its save
 # so the capture shows the live button, not the "spent" dead screen.
-rm -f "$HOME/.lexaloffle/pico-8/cdata/claude_nevernuke.p8d.txt"
+rm -f "$HOME/.lexaloffle/pico-8/cdata/rle_nevernuke.p8d.txt"
 GL=dist/pico8/gamelist.xml
 printf '<?xml version="1.0"?>\n<gameList>\n' > "$GL"
 

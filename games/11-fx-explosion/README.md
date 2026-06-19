@@ -25,7 +25,7 @@ into `do_blast`/`booms` of carts 03–08.
    "dirt".
 4. **shockwave** — a full 360° radial spray plus the expanding flash
    ring, for a punchier omnidirectional blast.
-5. **classic worms** *(default)* — the combo: an arc of bouncing dirt
+5. **classic worms-style** *(default)* — the combo: an arc of bouncing dirt
    clods + a burst of sparks + a smoke puff + the flash ring. The
    closest match to the reference.
 
@@ -33,7 +33,7 @@ into `do_blast`/`booms` of carts 03–08.
 - **Terrain** is a heightmap (`hgt[x]`) minus a list of circular
   `craters`. It's rasterised once into a buffer at `0x8000` by `bake()`
   and `memcpy`'d back to screen each frame, so particles/UI draw on top
-  cheaply (the same buffer trick as the worms carts).
+  cheaply (the same buffer trick as the blobs carts).
 - **Authentic dirt colour:** on detonation, `detonate()` samples
   `terr_color()` at random points inside the blast radius, so the
   flying pixels are literally the colour of the ground that was blown

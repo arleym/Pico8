@@ -42,7 +42,7 @@ Same as game 06. New weapon is in the SHOOT-mode weapon cycle
 
 ## Implementation notes
 - Water is drawn as a lavender flood (13) with a wavy bright surface
-  line, on top of worms (so submerged worms visually disappear).
+  line, on top of blobs (so submerged blobs visually disappear).
 - `detonate` dispatches impact behavior by projectile type, keeping
   the flight code shared between bazooka and cluster.
 - Terrain is generated thicker (surface clamped to y≤102) so blasts

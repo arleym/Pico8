@@ -11,7 +11,7 @@ __lua__
 -- arrows aim, z roll.
 
 function _init()
- cartdata("claude_bowling")
+ cartdata("rle_bowling")
  best=dget(0)
  init_sfx()
  start()

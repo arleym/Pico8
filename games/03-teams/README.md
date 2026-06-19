@@ -4,9 +4,9 @@ Scales the duel up to 3-vs-3 on a battlefield twice as wide as the
 screen, with a camera that follows the action.
 
 ## Concept
-Two teams of three worms fight across a 256-pixel-wide world. Turns
-rotate worm-by-worm, alternating teams, and the camera pans to keep
-the active worm (or the projectile in flight) centered.
+Two teams of three blobs fight across a 256-pixel-wide world. Turns
+rotate blob-by-blob, alternating teams, and the camera pans to keep
+the active blob (or the projectile in flight) centered.
 
 ## Controls
 - **Left / Right** — switch weapon
@@ -18,12 +18,12 @@ the active worm (or the projectile in flight) centered.
 - **Wide world + camera**: terrain is now a 256×128 packed-4bpp
   buffer in extended RAM (`0x8000`). The visible 128-px window is
   blitted to the screen each frame, one row at a time, and an
-  even-snapped camera follows the active worm / projectile.
-- **3v3 teams**: six worms in alternating turn order; the camera
+  even-snapped camera follows the active blob / projectile.
+- **3v3 teams**: six blobs in alternating turn order; the camera
   pans to whoever is up.
-- **Turn rotation** that skips dead worms and keeps teams alternating.
-- **Team HP pips** at the top corners (one bar per worm), and the
-  active-worm marker is tinted to the active team's color.
+- **Turn rotation** that skips dead blobs and keeps teams alternating.
+- **Team HP pips** at the top corners (one bar per blob), and the
+  active-blob marker is tinted to the active team's color.
 
 ## Implementation notes
 - 4bpp helpers `tpix`/`tset` read/write the correct nibble (even x =

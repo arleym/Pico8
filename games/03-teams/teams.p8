@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
 -- teams
--- worms-like #3
+-- blobs-like #3
 -- 3v3, turn rotation,
 -- scrolling camera on a
 -- 256-wide world.
@@ -21,13 +21,13 @@ weapons={"bazooka","grenade"}
 function _init()
  init_sfx()
  gen_terrain()
- worms={}
- add_worm(24,0)
- add_worm(232,1)
- add_worm(56,0)
- add_worm(200,1)
- add_worm(88,0)
- add_worm(168,1)
+ blobs={}
+ add_blob(24,0)
+ add_blob(232,1)
+ add_blob(56,0)
+ add_blob(200,1)
+ add_blob(88,0)
+ add_blob(168,1)
  turn=1
  state="aim"
  a=0.12
@@ -43,8 +43,8 @@ function _init()
  update_cam()
 end
 
-function add_worm(x,team)
- add(worms,{
+function add_blob(x,team)
+ add(blobs,{
   x=x,team=team,hp=100,
   dead=false,vx=0,vy=0,
   y=ground_y(x)-1
@@ -114,9 +114,9 @@ function update_cam()
  if state=="fly" and proj then
   tx=proj.x fx=proj.x
  elseif state=="boom" then
-  tx=fx or worms[turn].x
+  tx=fx or blobs[turn].x
  else
-  tx=worms[turn].x
+  tx=blobs[turn].x
  end
  camx=mid(0,tx-64,128)
  camx=flr(camx/2)*2
@@ -130,7 +130,7 @@ function _update60()
   if btnp(4) then _init() end
   return
  end
- settle_worms()
+ settle_blobs()
  fx_upd()
  if state=="aim" then
   aim_update()
@@ -161,7 +161,7 @@ function aim_update()
 end
 
 function fire()
- local w=worms[turn]
+ local w=blobs[turn]
  local dir=w.team==0 and 1 or -1
  local spd=1+power*5
  proj={
@@ -195,7 +195,7 @@ function step_rocket()
   if solid(proj.x,proj.y) then
    explode(proj.x,proj.y,11) return
   end
-  for w in all(worms) do
+  for w in all(blobs) do
    if not w.dead
    and abs(w.x-proj.x)<4
    and proj.y>w.y-7
@@ -250,7 +250,7 @@ function explode(x,y,r)
  fx_blast(x,y,r)
  carve(x,y,r)
  local dr=r+6
- for w in all(worms) do
+ for w in all(blobs) do
   if not w.dead then
    local d=dist(w.x,w.y-3,x,y)
    if d<dr then
@@ -283,8 +283,8 @@ function carve(cx,cy,r)
  end
 end
 
-function settle_worms()
- for w in all(worms) do
+function settle_blobs()
+ for w in all(blobs) do
   if not w.dead then
    if w.vx!=0 then
     local nx=w.x+w.vx
@@ -314,7 +314,7 @@ end
 
 function next_turn()
  local t0,t1=0,0
- for w in all(worms) do
+ for w in all(blobs) do
   if not w.dead then
    if w.team==0 then t0+=1
    else t1+=1 end
@@ -324,10 +324,10 @@ function next_turn()
   winner=t0>0 and 0 or 1
   return
  end
- -- next alive worm in order
- for i=1,#worms do
-  turn=turn%#worms+1
-  if not worms[turn].dead then break end
+ -- next alive blob in order
+ for i=1,#blobs do
+  turn=turn%#blobs+1
+  if not blobs[turn].dead then break end
  end
  state="aim"
  a=0.12
@@ -348,8 +348,8 @@ function _draw()
   memcpy(0x6000+y*64,
    0x8000+y*128+sx0,64)
  end
- for w in all(worms) do
-  if not w.dead then draw_worm(w) end
+ for w in all(blobs) do
+  if not w.dead then draw_blob(w) end
  end
  draw_proj()
  draw_boom()
@@ -358,7 +358,7 @@ function _draw()
  draw_ui()
 end
 
-function draw_worm(w)
+function draw_blob(w)
  local x=w.x-camx
  if x<-6 or x>134 then return end
  local y=w.y
@@ -369,7 +369,7 @@ function draw_worm(w)
  pset(x+(w.face or d),y-4,7)
  rectfill(x-5,y-13,x+5,y-11,1)
  rectfill(x-5,y-13,x-5+w.hp/10,y-11,11)
- if worms[turn]==w and state=="aim" then
+ if blobs[turn]==w and state=="aim" then
   local ay=y-18+sin(time()/2)*1.5
   for i=0,2 do
    line(x-2+i,ay+i,x+2-i,ay+i,c)
@@ -405,7 +405,7 @@ function draw_boom()
 end
 
 function draw_aim()
- local w=worms[turn]
+ local w=blobs[turn]
  local x=w.x-camx
  local d=w.team==0 and 1 or -1
  local ex=x+cos(a)*d*17
@@ -442,7 +442,7 @@ end
 
 function draw_teamhp(team,x0)
  local i=0
- for w in all(worms) do
+ for w in all(blobs) do
   if w.team==team then
    local c=5
    if not w.dead then

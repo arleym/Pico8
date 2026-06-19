@@ -1,12 +1,12 @@
 # 01 — Artillery Duel
 
-The MVP: two worms, one bazooka, hot-seat 2-player on a hilly,
+The MVP: two blobs, one bazooka, hot-seat 2-player on a hilly,
 fully destructible battlefield with wind.
 
 ## Concept
 Hot-seat turn-based artillery. Aim, judge the wind, charge your
 shot, and blow chunks out of the terrain (and your opponent) until
-one worm is left standing.
+one blob is left standing.
 
 ## Controls
 - **Up / Down** — raise / lower your aim
@@ -19,16 +19,16 @@ one worm is left standing.
   so craters carved with `sset` persist.
 - Projectile = velocity + gravity + per-turn wind, stepped one pixel
   at a time and collided against the terrain via `sget`.
-- Impact carves a crater, then damages worms by distance falloff
+- Impact carves a crater, then damages blobs by distance falloff
   (48 dmg point-blank, ~0 at radius 17) and applies knockback.
-- Worms fall under gravity when the ground is carved out from under
-  them; a worm knocked off the bottom dies.
+- Blobs fall under gravity when the ground is carved out from under
+  them; a blob knocked off the bottom dies.
 
 ## What's new
 First cart — establishes the engine everything else builds on.
 
 ## Known limitations
-- Only one weapon (bazooka), one worm per side.
+- Only one weapon (bazooka), one blob per side.
 - No sound data shipped yet (sfx calls are silent no-ops).
 - Aim is elevation-only; firing direction is fixed toward the
   opponent.

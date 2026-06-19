@@ -12,7 +12,7 @@ __lua__
 cols=4 rows=3
 
 function _init()
- cartdata("claude_alienwhack")
+ cartdata("rle_alienwhack")
  best=dget(0)
  init_sfx()
  start()

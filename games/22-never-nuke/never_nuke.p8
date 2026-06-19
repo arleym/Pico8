@@ -20,7 +20,7 @@ red=8
 dred=2  -- pico-8 "dark red"
 
 function _init()
- cartdata("claude_nevernuke")
+ cartdata("rle_nevernuke")
  init_sfx()
  -- 0 = launched (permanent)
  if dget(0)==1 then

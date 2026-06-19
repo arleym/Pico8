@@ -13,7 +13,7 @@ __lua__
 bcols={6,13,5,4}
 
 function _init()
- cartdata("claude_citysmash")
+ cartdata("rle_citysmash")
  best=dget(0)
  init_sfx()
  start()

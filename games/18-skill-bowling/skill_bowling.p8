@@ -11,7 +11,7 @@ __lua__
 -- too soft and it stalls early.
 
 function _init()
- cartdata("claude_skillbowl")
+ cartdata("rle_skillbowl")
  best=dget(0)
  init_sfx()
  start()

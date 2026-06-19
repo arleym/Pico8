@@ -6,7 +6,7 @@ Duel engine.
 ## Concept
 Same hot-seat duel, now with a choice of ordnance. The bazooka is a
 direct-impact rocket; the grenade is a bouncing lob with a fuse —
-great for arcing over hills and flushing a worm out of a crater.
+great for arcing over hills and flushing a blob out of a crater.
 
 ## Controls
 - **Left / Right** — switch weapon (bazooka ↔ grenade)
@@ -26,6 +26,6 @@ great for arcing over hills and flushing a worm out of a crater.
   distinct blast sizes.
 
 ## Known limitations
-- Grenade ignores worms while in flight (collides with terrain only),
+- Grenade ignores blobs while in flight (collides with terrain only),
   matching classic Worms behavior — it kills via the fuse blast.
-- Still one worm per side; no sound data shipped.
+- Still one blob per side; no sound data shipped.

@@ -1,4 +1,4 @@
-# 04 — Procedural Worms
+# 04 — Procedural Blobs
 
 Every match is a different battlefield, and you can now see where
 your shot is headed.

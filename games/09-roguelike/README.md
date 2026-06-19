@@ -20,7 +20,7 @@ is how deep you got.
 - `!` potion (+8 hp) · `$` gold (score) · `/` sharper blade (+1 atk)
 - `>` stairs down
 
-## What's new vs the Worms carts (different genre)
+## What's new vs the Blobs carts (different genre)
 - **Rooms + corridors generator**: random non-overlapping rooms
   carved into a wall-filled grid, then connected in a chain with
   L-shaped corridors (guarantees every floor is fully traversable —
@@ -36,7 +36,7 @@ is how deep you got.
   depth.
 - **Camera** follows the player across a 32×24-tile map.
 
-## Reused from the Worms engine
+## Reused from the Blobs engine
 - Procedural generation mindset (cheap, systemic, fresh every run).
 - Grid collision and the camera-follow pattern.
 - Compact entity/turn loop and HUD/message conventions.

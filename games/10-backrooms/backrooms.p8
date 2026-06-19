@@ -39,7 +39,7 @@ pals={
 }
 
 function _init()
- cartdata("claude_backrooms_v1")
+ cartdata("rle_backrooms_v1")
  best=dget(0)
  start_game()
 end

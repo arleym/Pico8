@@ -12,7 +12,7 @@ repo is git-initialized and every cart is committed separately.
 | 01 | Artillery Duel | done |
 | 02 | Arsenal | done |
 | 03 | Teams | done |
-| 04 | Procedural Worms | done |
+| 04 | Procedural Blobs | done |
 | 05 | Movement | done |
 | 06 | Full Arsenal (CPU) | done |
 | 07 | Sudden Death | done (beyond backlog) |
@@ -64,9 +64,9 @@ repo is git-initialized and every cart is committed separately.
   gone (`#mons==0`); locked exit draws red `x`, open draws green `^`.
   Item HUD count now includes people (`#items+#mons`).
 - **Cart 15 City Smash** — Clear-It variant; `bake_city` draws a
-  destructible skyline (cartdata "claude_citysmash").
+  destructible skyline (cartdata "rle_citysmash").
 - **Cart 16 Ridiculous Bowling** — top-down, pins grow 10→100 per round
-  with chain-reaction collisions (cartdata "claude_bowling").
+  with chain-reaction collisions (cartdata "rle_bowling").
 - Both in build script + dist (16 carts) + knulli gamelist (44 games);
   READMEs added.
 
@@ -76,11 +76,11 @@ Three new arcade toys on the Game 11 explosion engine (shared
 cart supplies its own `solid`+`init_sfx`):
 - **Cart 12 Clear It** — demolish a full 4bpp field (`carve_buf`),
   `count_solid` coarse-scan detects clear; score = fewest blasts
-  (cartdata "claude_clearit").
+  (cartdata "rle_clearit").
 - **Cart 13 Alien Hunt** — Duck-Hunt UFOs over a starfield; 5 escapes =
-  game over; best score in cartdata "claude_alienhunt".
+  game over; best score in cartdata "rle_alienhunt".
 - **Cart 14 Alien Whack** — whack-a-mole on a 4×3 hole grid, d-pad
-  selector + bonk, 30s timer; best in cartdata "claude_alienwhack".
+  selector + bonk, 30s timer; best in cartdata "rle_alienwhack".
 - All three are in `scripts/build_p8png.sh`, the dist (now 14 carts),
   and `dist/knulli-gamelist.xml` (42 games). Each has a README.
 
@@ -94,7 +94,7 @@ Sudden Death (cart 07) balance/feel pass:
 - **Team-alternating turns** (`curteam` flips each `next_turn`) — no
   more back-to-back turns for the bigger team.
 - **Drowning** now: instant death when water covers ~80% of the blob
-  (`w.y-water_y>=4.8`, checked per-frame in `settle_worms`); the old
+  (`w.y-water_y>=4.8`, checked per-frame in `settle_blobs`); the old
   25/turn `drown_check` is gone. Water recoloured to **lavender (13)**.
 - **Movement**: `maxbudget` 80→48; facing is free (turn with no
   budget); `up`+dir hop is stronger (vy −2.6, vx ±1.5) to clear shallow
@@ -113,7 +113,7 @@ Backrooms (cart 10):
   its turns (`enemy_turn`), so spreading mould also slows the prey.
 - **Run timer + best:** counts `_update60` frames; the escape screen
   shows `time M:SS` and a `best` persisted via `cartdata`
-  ("claude_backrooms_v1", slot 0). `tstr()` formats m:ss.
+  ("rle_backrooms_v1", slot 0). `tstr()` formats m:ss.
 
 ## Recent changes (newest session, pt 1)
 Blobs carts 01-08, plus a merged Knulli gamelist:
@@ -156,12 +156,15 @@ Blobs carts 01-08:
   built at runtime by poking the SFX RAM at `0x3200` (`mksfx`/
   `init_sfx`) instead of hand-authoring `__sfx__` hex — the note
   bit-packing (`pitch + wave*64 + vol*512 + fx*4096`) was verified by
-  round-trip. Worms carts 01-08 get launch + explosion; Backrooms gets
+  round-trip. Blobs carts 01-08 get launch + explosion; Backrooms gets
   a full set (bite/devour/pickup/bloom/climb/escape); the FX Lab gets a
   boom on detonate.
-- **"Worms" → "Blobs"** in player-facing text: the menu title in
-  06/07/08 and the FX Lab's "classic blobs" mode (variable names like
-  `worms`/`draw_worm` left as-is — internal only).
+- **"Worms" → "Blobs"** rename, now complete for community release:
+  player-facing text, all internal identifiers (`blobs`/`add_blob`/
+  `draw_blob`/`settle_blobs`), and the `rle_*` cartdata ids (formerly
+  `claude_*`). Genuine references to the *Worms* games (the FX Lab's
+  inspiration, "classic Worms behavior", the "Worms-like" genre) are
+  kept as accurate attribution.
 - **Backrooms reworked:** now a finite **climb to escape** — start on
   floor 8 (deepest), ascend toward the entrance (floor 1) where hazmat
   crews are densest (`prox()` difficulty), and climbing past floor 1
@@ -173,7 +176,7 @@ Blobs carts 01-08:
 ## Recent changes (earlier session)
 - **Camera hold on explosion (carts 03-08).** `update_cam` now parks
   the follow-camera at the blast (tracked in `fx`) during the `boom`
-  state instead of snapping to the current worm, and the boom hold was
+  state instead of snapping to the current blob, and the boom hold was
   lengthened (explosions 28→90 frames ≈1.5s, cluster 36→120, duds
   16→45) so you can actually see the result before the next turn.
 - **Cart 10 (Backrooms Bloom):** forked from Deep Delver. You're the
@@ -254,7 +257,7 @@ movement/jetpack tests. `printh(...)` writes to stdout.
    `__sfx__` data — every cart calls `sfx(0/1)` but ships no sound
    (silent no-ops today). A few explosion/launch/jump blips would add
    a lot of feel.
-2. **Sprite art**: worms are circles; give them a 1-tile sprite with
+2. **Sprite art**: blobs are circles; give them a 1-tile sprite with
    a facing flip, and tiny weapon sprites.
 3. **Smarter AI** (cart 06/07/08): let the CPU walk/jetpack toward a
    better firing position, choose grenade/cluster to clear hills, and
@@ -265,7 +268,7 @@ movement/jetpack tests. `printh(...)` writes to stdout.
 5. **Ninja rope** — the one mobility tool not built. Needs a rope
    anchor + swing physics (length-constrained velocity). This is the
    most involved; budget a whole cart for it.
-6. **Match settings**: worm count, terrain seed display/re-roll,
+6. **Match settings**: blob count, terrain seed display/re-roll,
    sudden-death timer on the menu.
 
 ## Token budget note

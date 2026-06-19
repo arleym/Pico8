@@ -13,7 +13,7 @@ you can play solo or hot-seat.
 **Title:** Left/Right pick **1 player (vs CPU)** or **2 player
 (hotseat)**, **Z** starts.
 
-**In game (your worms):**
+**In game (your blobs):**
 - **Z** — toggle MOVE ⇄ SHOOT
 - MOVE: Left/Right walk, Up jump
 - SHOOT: Up/Down aim, Left/Right weapon, hold **X** to fire

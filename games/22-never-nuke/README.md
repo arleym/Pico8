@@ -17,7 +17,7 @@ only the not-pressing.
 > *Is it possible to make the cart unplayable after one play?*
 
 **Yes.** This cart uses PICO-8's `cartdata()`, which persists to disk
-(`~/.lexaloffle/pico-8/cdata/claude_nevernuke.p8d.txt`, or the
+(`~/.lexaloffle/pico-8/cdata/rle_nevernuke.p8d.txt`, or the
 device's equivalent) and survives quitting and reloading the cart.
 
 - The instant the button is pressed, `dset(0,1)` writes a permanent
