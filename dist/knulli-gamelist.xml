@@ -78,6 +78,27 @@
         <developer>Claude</developer>
     </game>
     <game>
+        <path>./RLE 12. Clear It.p8.png</path>
+        <name>RLE 12. Clear It</name>
+        <desc>Blast the whole textured field away in as few hits as you can.</desc>
+        <image>./images/RLE 12. Clear It.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 13. Alien Hunt.p8.png</path>
+        <name>RLE 13. Alien Hunt</name>
+        <desc>Duck-Hunt with UFOs: blast the saucers before five drift past.</desc>
+        <image>./images/RLE 13. Alien Hunt.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
+        <path>./RLE 14. Alien Whack.p8.png</path>
+        <name>RLE 14. Alien Whack</name>
+        <desc>Whack-a-mole with aliens popping from holes; score in 30 seconds.</desc>
+        <image>./images/RLE 14. Alien Whack.png</image>
+        <developer>Claude</developer>
+    </game>
+    <game>
         <path>./backrooms01-0.p8.png</path>
         <name>backrooms01-0.p8</name>
         <playcount>4</playcount>

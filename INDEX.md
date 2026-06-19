@@ -5,8 +5,9 @@ Carts 01-08 are a series of standalone turn-based artillery games
 branches into a different genre — a procedural roguelike — reusing the
 same generation/grid/combat toolkit. Cart 10 forks that roguelike into
 a Backrooms variant where you play the monster; cart 11 is a non-game
-sandbox for prototyping explosion effects. Each folder is a complete,
-playable `.p8` cart with its own README.
+sandbox for prototyping explosion effects; carts 12-14 are little
+arcade toys built on that same explosion engine. Each folder is a
+complete, playable `.p8` cart with its own README.
 
 | # | Game | Pitch |
 |---|------|-------|
@@ -21,6 +22,9 @@ playable `.p8` cart with its own README.
 | 09 | [Deep Delver](games/09-roguelike/) | A genre change: procedural turn-based roguelike with FOV and bump combat. |
 | 10 | [Backrooms Bloom](games/10-backrooms/) | A Delver fork — *you're* the monster: a mould that hunts fleeing hazmat crews and spreads its nest through the yellow halls. |
 | 11 | [Explosion FX Lab](games/11-fx-explosion/) | Non-game sandbox: five variations of the Worms-style "flying pixels" terrain-debris blast. |
+| 12 | [Clear It!](games/12-clear-it/) | Demolish a full screen of textured terrain in as few blasts as you can. |
+| 13 | [Alien Hunt](games/13-alien-hunt/) | Duck-Hunt with UFOs — blast the saucers before five drift past. |
+| 14 | [Alien Whack](games/14-alien-whack/) | Whack-a-mole with aliens popping from a hole grid; score against a 30s clock. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.

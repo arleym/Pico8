@@ -15,7 +15,7 @@ __lua__
 sky=12
 g=0.15
 weapons={"bazooka","grenade","cluster"}
-maxbudget=80
+maxbudget=48
 sdturn=10
 
 function _init()
@@ -34,6 +34,7 @@ function start_game()
  add_worm(88,0)
  add_worm(168,1)
  turn=1
+ curteam=0
  wsel=1
  winner=-1
  btime=0
@@ -61,21 +62,8 @@ function begin_turn()
  if turncount>sdturn then
   water_y=max(water_y-5,72)
  end
- drown_check()
  if vs_ai and worms[turn].team==1 then
   compute_ai()
- end
-end
-
-function drown_check()
- for w in all(worms) do
-  if not w.dead
-  and w.y-3>water_y then
-   w.hp-=25
-   if w.hp<=0 then
-    w.hp=0 w.dead=true
-   end
-  end
  end
 end
 
@@ -132,7 +120,7 @@ function gen_terrain()
   end
  end
  for x=0,255 do
-  local hy=flr(mid(18,h[x],120))
+  local hy=flr(mid(20,h[x],102))
   for y=hy,127 do
    local c=3
    if y<hy+2 then c=11
@@ -298,17 +286,20 @@ end
 
 function move_update(w)
  local grounded=solid(w.x,w.y+1)
+ -- turning to face costs no budget
+ if btn(0) and not btn(1) then w.face=-1
+ elseif btn(1) then w.face=1 end
  if grounded and budget>0 then
   if btn(0) and not btn(1) then
-   w.face=-1
    if try_walk(w,-1) then budget-=1 end
   elseif btn(1) then
-   w.face=1
    if try_walk(w,1) then budget-=1 end
   end
+  -- up (+ held dir) hops out of
+  -- shallow holes
   if btnp(2) and budget>=10 then
-   w.vy=-2.3
-   w.vx=w.face*1.2
+   w.vy=-2.6
+   w.vx=w.face*1.5
    budget-=10
   end
  end
@@ -396,7 +387,8 @@ function step_rocket()
   end
  end
  proj.vy+=g
- proj.vx+=wind
+ -- only the bazooka rides the wind
+ if proj.type=="rocket" then proj.vx+=wind end
 end
 
 function step_nade()
@@ -423,7 +415,6 @@ function step_nade()
   end
  end
  proj.vy+=g
- proj.vx+=wind*0.6
  proj.fuse-=1
  if proj.fuse<=0 then
   explode(proj.x,proj.y,14)
@@ -440,7 +431,8 @@ end
 -- one explosion: crater +
 -- falloff damage + knockback +
 -- a boom visual in the list.
-function do_blast(x,y,r)
+function do_blast(x,y,r,dmg)
+ dmg=dmg or 50
  fx_blast(x,y,r)
  carve(x,y,r)
  local dr=r+6
@@ -449,8 +441,8 @@ function do_blast(x,y,r)
    local d=dist(w.x,w.y-3,x,y)
    if d<dr then
     local f=(dr-d)/dr
-    w.hp-=flr(f*50)
-    local k=f*4
+    w.hp-=flr(f*dmg)
+    local k=f*4*dmg/50
     w.vx=(w.x>=x and 1 or -1)*k
     w.vy=-k*0.8-0.5
     if w.hp<=0 then
@@ -485,12 +477,12 @@ end
 function cluster_blast(x,y)
  proj=nil
  booms={}
- do_blast(x,y,9)
- for i=1,4 do
-  local ox=mid(2,x+rnd(56)-28,253)
+ do_blast(x,y,7,32)
+ for i=1,3 do
+  local ox=mid(2,x+rnd(48)-24,253)
   local gy=ground_y(ox)
   if gy>120 then gy=120 end
-  do_blast(ox,gy,7)
+  do_blast(ox,gy,5,20)
  end
  state="boom"
  btime=120
@@ -519,7 +511,7 @@ function settle_worms()
     else
      w.vx=0
     end
-    w.vx*=grounded and 0.8 or 0.985
+    w.vx*=grounded and 0.8 or 0.92
     if abs(w.vx)<0.1 then w.vx=0 end
    end
    -- vertical: rise if jumping,
@@ -539,6 +531,11 @@ function settle_worms()
    if w.y>132 or w.x<0 or w.x>255 then
     w.hp=0 w.dead=true
    end
+   -- drown once water covers ~80%
+   -- of the blob (it's ~6px tall)
+   if water_y<128 and w.y-water_y>=4.8 then
+    w.hp=0 w.dead=true
+   end
   end
  end
 end
@@ -555,10 +552,17 @@ function next_turn()
   winner=t0>0 and 0 or 1
   return
  end
- -- next alive worm in order
+ -- alternate teams, then pick that
+ -- team's next alive worm (so one
+ -- team can't take back-to-back
+ -- turns when the other has losses)
+ curteam=1-curteam
  for i=1,#worms do
   turn=turn%#worms+1
-  if not worms[turn].dead then break end
+  if not worms[turn].dead
+  and worms[turn].team==curteam then
+   break
+  end
  end
  begin_turn()
 end
@@ -598,7 +602,7 @@ end
 function draw_water()
  if water_y>=128 then return end
  local top=flr(water_y)
- rectfill(0,top+1,127,127,1)
+ rectfill(0,top+1,127,127,13)
  -- bright, wavy surface
  for x=0,127 do
   local yy=top+sin(x/16+time())
@@ -635,8 +639,8 @@ function draw_arc()
  local py=w.y-5
  local vx=cos(a)*spd*dir
  local vy=sin(a)*spd
- local wnd=weapons[wsel]=="grenade"
-  and wind*0.6 or wind
+ local wnd=weapons[wsel]=="bazooka"
+  and wind or 0
  for i=1,30 do
   px+=vx py+=vy
   vy+=g vx+=wnd

@@ -79,6 +79,9 @@ build_cart games/08-jetpack/jetpack.p8               "RLE 08. Blob Jetpack"     
 build_cart games/09-roguelike/delver.p8              "RLE 09. Deep Delver"          24 0 "Procedural turn-based roguelike with field-of-view and bump combat."
 build_cart games/10-backrooms/backrooms.p8           "RLE 10. Backrooms Bloom"      24 0 "You are the monster: a mould deep in the Backrooms. Hunt the fleeing hazmat crews, spread your nest, and climb floor by floor to escape into reality."
 build_cart games/11-fx-explosion/fx_explosion.p8     "RLE 11. Explosion FX Lab"     20 1 "A sandbox of five flying-pixels terrain-debris explosion variations."
+build_cart games/12-clear-it/clear_it.p8             "RLE 12. Clear It"             12 0 "Blast the whole textured field away in as few hits as you can."
+build_cart games/13-alien-hunt/alien_hunt.p8         "RLE 13. Alien Hunt"           70 0 "Duck-Hunt with UFOs: blast the saucers before five drift past."
+build_cart games/14-alien-whack/alien_whack.p8       "RLE 14. Alien Whack"          70 0 "Whack-a-mole with aliens popping from holes; score in 30 seconds."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8

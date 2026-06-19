@@ -21,6 +21,39 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
+## Recent changes (newest session, pt 4)
+Three new arcade toys on the Game 11 explosion engine (shared
+`/tmp`-style block: `boom`/`spawn`/`upd_fx`/`draw_fx`/`mksfx`, each
+cart supplies its own `solid`+`init_sfx`):
+- **Cart 12 Clear It** — demolish a full 4bpp field (`carve_buf`),
+  `count_solid` coarse-scan detects clear; score = fewest blasts
+  (cartdata "claude_clearit").
+- **Cart 13 Alien Hunt** — Duck-Hunt UFOs over a starfield; 5 escapes =
+  game over; best score in cartdata "claude_alienhunt".
+- **Cart 14 Alien Whack** — whack-a-mole on a 4×3 hole grid, d-pad
+  selector + bonk, 30s timer; best in cartdata "claude_alienwhack".
+- All three are in `scripts/build_p8png.sh`, the dist (now 14 carts),
+  and `dist/knulli-gamelist.xml` (42 games). Each has a README.
+
+## Recent changes (newest session, pt 3)
+Sudden Death (cart 07) balance/feel pass:
+- Wind now affects **only the bazooka** (grenade + cluster fly straight;
+  aim preview matches).
+- **Cluster nerfed**: `do_blast` took a `dmg` arg; central 7r/32dmg + 3
+  bomblets 5r/20dmg (was 9r + 4×7r, all 50dmg) — much less terrain and
+  blob damage, and knockback scales with dmg.
+- **Team-alternating turns** (`curteam` flips each `next_turn`) — no
+  more back-to-back turns for the bigger team.
+- **Drowning** now: instant death when water covers ~80% of the blob
+  (`w.y-water_y>=4.8`, checked per-frame in `settle_worms`); the old
+  25/turn `drown_check` is gone. Water recoloured to **lavender (13)**.
+- **Movement**: `maxbudget` 80→48; facing is free (turn with no
+  budget); `up`+dir hop is stronger (vy −2.6, vx ±1.5) to clear shallow
+  holes.
+- Airborne knockback friction 0.985→0.92 (less drifting off the edge).
+- Terrain generated thicker (surface clamp 120→102) so craters are
+  round, not see-through vertical gaps.
+
 ## Recent changes (newest session, pt 2)
 Backrooms (cart 10):
 - **12 floors** now (`nlev=12`).
