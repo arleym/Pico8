@@ -54,12 +54,14 @@ end
 
 -- terrain buffer helpers
 function tpix(x,y)
+ x=flr(x) y=flr(y)
  local b=peek(0x8000+y*128+flr(x/2))
  if x%2==0 then return b%16 end
  return flr(b/16)
 end
 
 function tset(x,y,c)
+ x=flr(x) y=flr(y)
  local ad=0x8000+y*128+flr(x/2)
  local b=peek(ad)
  if x%2==0 then
