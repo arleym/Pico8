@@ -33,6 +33,7 @@ complete, playable `.p8` cart with its own README.
 | 20 | [2048 (8x8)](games/20-2048/) | The slide-and-merge puzzle on a big 8×8 board (overflow-safe number labels). |
 | 21 | [Letter Merge](games/21-letter-merge/) | 2048 up the alphabet (A+A=B…) so every tile fits one cell. |
 | 22 | [Never Nuke](games/22-never-nuke/) | One job: never press the giant 3D nuke button. Press it and the cart locks itself *forever* via `cartdata` — one play per install. |
+| 23 | [Backrooms Bloom 2×](games/23-backrooms-zoom/) | Backrooms Bloom zoomed in 2× (16px tiles); you're a grey ET alien hunting stick-figure hazmat humans. Same game, new look. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.

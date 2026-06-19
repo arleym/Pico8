@@ -154,4 +154,11 @@
     <image>./images/RLE 22. Never Nuke.png</image>
     <developer>Claude</developer>
   </game>
+  <game>
+    <path>./RLE 23. Backrooms Bloom 2x.p8.png</path>
+    <name>RLE 23. Backrooms Bloom 2x</name>
+    <desc>Backrooms Bloom zoomed in 2x: you are a grey alien hunting stick-figure hazmat crews through the yellow halls. Same game, new look.</desc>
+    <image>./images/RLE 23. Backrooms Bloom 2x.png</image>
+    <developer>Claude</developer>
+  </game>
 </gameList>
