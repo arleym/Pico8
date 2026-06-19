@@ -47,7 +47,7 @@ end
 function start_game()
  virul=2 biomass=0 nest=0
  nlev=12 lev=nlev won=false
- frames=0 finalt=0
+ frames=0 finalt=0 roari=0 roart=0
  msg="you wake in the deep dark..."
  init_sfx()
  gen_level()
@@ -114,6 +114,14 @@ function gen_level()
   if map[i]==1 then floorcount+=1 end
  end
  compute_fov()
+end
+
+-- a free taunt: cycle through a
+-- few 8-bit creature screeches.
+function roar()
+ roari=roari%3+1
+ sfx(6+roari)
+ roart=14
 end
 
 -- the exit only opens once the
@@ -210,6 +218,8 @@ function _update60()
   return
  end
  frames+=1
+ if roart>0 then roart-=1 end
+ if btnp(5) then roar() end
  local acted=false
  local dx,dy=0,0
  if btnp(0) then dx=-1
@@ -455,6 +465,11 @@ function _draw()
  circfill(sx+3,sy+3,2,pal.nst)
  pset(sx+2,sy+2,11)
  pset(sx+5,sy+4,11)
+ if roart>0 then
+  local rr=(14-roart)*1.6
+  circ(sx+3,sy+3,rr,7)
+  circ(sx+3,sy+3,rr+3,10)
+ end
  draw_ui()
 end
 
@@ -491,7 +506,7 @@ function draw_ui()
  print("f"..lev.."/"..nlev,96,1,7)
  rectfill(0,121,127,127,0)
  print(msg,1,122,6)
- print("\142bloom",96,122,5)
+ print("\142blm \151roar",88,122,5)
  if won then draw_win() end
 end
 
@@ -529,6 +544,10 @@ function init_sfx()
  mksfx(4,8,{{24,0,5,0},{31,0,5,0},{38,0,4,0}})   -- ascend
  mksfx(5,9,{{31,4,5,0},{38,4,5,0},{43,4,6,0},{50,4,6,0}}) -- escape
  mksfx(6,8,{{8,2,3,0}})                          -- fail thunk
+ -- 7,8,9: creature roars (cycled by x)
+ mksfx(7,7,{{20,7,5,1},{40,7,6,1},{30,6,6,3},{14,6,4,5}})
+ mksfx(8,9,{{16,6,6,1},{10,6,6,3},{6,6,5,0},{22,7,5,3}})
+ mksfx(9,6,{{36,7,5,6},{46,7,6,1},{54,7,6,3},{30,6,4,5}})
 end
 __gfx__
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

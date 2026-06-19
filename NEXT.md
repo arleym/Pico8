@@ -21,6 +21,20 @@ repo is git-initialized and every cart is committed separately.
 | 10 | Backrooms Bloom | done (Delver fork) |
 | 11 | Explosion FX Lab | done (fx sandbox) |
 
+## Recent changes (newest session, pt 6)
+- **Backrooms roar:** ❎ (X) plays a cycling creature screech (sfx 7/8/9,
+  noise/phaser with pitch slides) + an expanding ring pulse; free
+  action, no turn cost (`roar()`).
+- **Alien Hunt settings:** added a title screen toggling **infinite** vs
+  **limit: 5 escapes** (left/right) before starting; over → menu. State
+  machine title/play/over.
+- **Cart 17 Backrooms Character Lab:** a viewer for the cast with
+  bigger, more humanoid hazmat renders (helmet/visor/suit/tank + per-
+  type details) vs the in-game glyph. Pure design exploration; the main
+  game is unchanged. (If we like it, next step is scaling the game tile
+  size up and swapping glyphs for these figures.)
+- dist rebuilt (17 carts); knulli-gamelist.xml = 45 games.
+
 ## Recent changes (newest session, pt 5)
 - **Backrooms** door now locks: the exit (`unlocked()`) only opens when
   the floor is fully nested (`levmould>=floorcount`) OR all crews are

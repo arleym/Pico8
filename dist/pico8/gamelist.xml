@@ -112,4 +112,11 @@
     <image>./images/RLE 16. Ridiculous Bowling.png</image>
     <developer>Claude</developer>
   </game>
+  <game>
+    <path>./RLE 17. Backrooms Lab.p8.png</path>
+    <name>RLE 17. Backrooms Lab</name>
+    <desc>A viewer for the Backrooms cast: bigger, more humanoid hazmat designs.</desc>
+    <image>./images/RLE 17. Backrooms Lab.png</image>
+    <developer>Claude</developer>
+  </game>
 </gameList>

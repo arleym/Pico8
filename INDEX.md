@@ -27,6 +27,7 @@ complete, playable `.p8` cart with its own README.
 | 14 | [Alien Whack](games/14-alien-whack/) | Whack-a-mole with aliens popping from a hole grid; score against a 30s clock. |
 | 15 | [City Smash!](games/15-city-smash/) | Clear-It with a destructible night-city skyline — flatten every building. |
 | 16 | [Ridiculous Bowling](games/16-bowling/) | Top-down bowling; each round adds more pins (up to 100) for chain-reaction strikes. |
+| 17 | [Backrooms Character Lab](games/17-backrooms-lab/) | A viewer exploring bigger, more humanoid hazmat-crew designs vs the in-game glyphs. |
 
 The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.

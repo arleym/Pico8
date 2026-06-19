@@ -15,14 +15,14 @@ function _init()
  cartdata("claude_alienhunt")
  best=dget(0)
  init_sfx()
- start()
+ state="title" infinite=false
 end
 
 function start()
  ships={} parts={} rings={}
  score=0 misses=0
  cx=64 cy=64 spawnt=40
- over=false
+ state="play"
  stars={}
  for i=1,40 do
   add(stars,{x=rnd(128),y=rnd(112),
@@ -70,8 +70,13 @@ end
 
 function _update60()
  upd_fx()
- if over then
+ if state=="title" then
+  if btnp(0) or btnp(1) then infinite=not infinite end
   if btnp(4) or btnp(5) then start() end
+  return
+ end
+ if state=="over" then
+  if btnp(4) or btnp(5) then state="title" end
   return
  end
  if btn(0) then cx=max(2,cx-3) end
@@ -88,8 +93,8 @@ function _update60()
   s.x+=s.vx s.t+=1
   if s.x<-14 or s.x>142 then
    del(ships,s) misses+=1 sfx(2)
-   if misses>=5 then
-    over=true sfx(3)
+   if misses>=5 and not infinite then
+    state="over" sfx(3)
     if score>best then best=score dset(0,best) end
    end
   end
@@ -97,6 +102,7 @@ function _update60()
 end
 
 function _draw()
+ if state=="title" then draw_title() return end
  cls(1)
  for st in all(stars) do pset(st.x,st.y,st.c) end
  rectfill(0,118,127,127,3)
@@ -110,14 +116,27 @@ function _draw()
  circ(cx,cy,4,8)
  print("score "..score,2,2,7)
  print("best "..best,86,2,6)
- print("escaped "..misses.."/5",2,121,8)
- if over then
+ print(infinite and "escaped "..misses
+  or "escaped "..misses.."/5",2,121,8)
+ if state=="over" then
   rectfill(20,46,108,82,0)
   rect(20,46,108,82,8)
   print("game over",46,52,8)
   print("score "..score,44,62,7)
-  print("\142 play again",36,72,6)
+  print("\142 menu",48,72,6)
  end
+end
+
+function draw_title()
+ cls(1)
+ for i=1,30 do pset((i*53)%128,(i*29)%112,5) end
+ print("alien hunt",40,22,12)
+ print("blast the ufos!",30,34,7)
+ print((infinite and ">" or " ").."infinite",
+  30,56,infinite and 11 or 5)
+ print((infinite and " " or ">").."limit: 5 escapes",
+  30,66,infinite and 5 or 11)
+ print("\139\145 mode   \142 start",18,92,6)
 end
 
 function draw_ship(s)

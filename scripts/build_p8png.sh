@@ -84,6 +84,7 @@ build_cart games/13-alien-hunt/alien_hunt.p8         "RLE 13. Alien Hunt"       
 build_cart games/14-alien-whack/alien_whack.p8       "RLE 14. Alien Whack"          70 0 "Whack-a-mole with aliens popping from holes; score in 30 seconds."
 build_cart games/15-city-smash/city_smash.p8         "RLE 15. City Smash"           12 0 "Level a whole night-city skyline in as few blasts as you can."
 build_cart games/16-bowling/bowling.p8               "RLE 16. Ridiculous Bowling"   12 0 "Top-down bowling where every round adds more pins, up to 100."
+build_cart games/17-backrooms-lab/backrooms_lab.p8   "RLE 17. Backrooms Lab"        12 0 "A viewer for the Backrooms cast: bigger, more humanoid hazmat designs."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8
