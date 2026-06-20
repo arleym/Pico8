@@ -39,6 +39,10 @@ The series escalates: 01-02 use a single-screen spritesheet terrain;
 03 onward switch to a wider 256px world in a packed-4bpp buffer.
 See `NEXT.md` for status and where to resume.
 
+New to the PICO-8 editor? See **`PICO8_EDITING_GUIDE.md`** — a
+step-by-step for drawing/animating your own sprites (built around cart
+23, Backrooms Bloom 2×), editing other visuals, and running the build.
+
 ## Camera (carts 03-08)
 The scrolling follow-camera now **holds on the explosion** for ~1.5s
 after a shot lands (and ~2s for the cluster bomb) before cutting to the
