@@ -398,16 +398,19 @@ function step_nade()
   abs(proj.vx),abs(proj.vy))),1)
  local dx,dy=proj.vx/n,proj.vy/n
  for i=1,n do
+  -- heavier grenade: low restitution
+  -- so it thuds and settles instead
+  -- of skittering all over.
   if solid(proj.x+dx,proj.y) then
-   proj.vx=-proj.vx*0.5
-   dx=-dx*0.5
+   proj.vx=-proj.vx*0.3
+   dx=-dx*0.3
   else
    proj.x+=dx
   end
   if solid(proj.x,proj.y+dy) then
-   proj.vy=-proj.vy*0.5
-   dy=-dy*0.5
-   proj.vx*=0.85
+   proj.vy=-proj.vy*0.3
+   dy=-dy*0.3
+   proj.vx*=0.7
   else
    proj.y+=dy
   end
@@ -530,8 +533,15 @@ function settle_blobs()
      w.y-=1
     end
    end
-   if w.y>132 or w.x<0 or w.x>255 then
+   -- only the bottom is lethal (a pit).
+   -- the left/right edges are solid
+   -- walls now: a blob knocked toward
+   -- them stops instead of silently
+   -- dying off-screen.
+   if w.y>132 then
     w.hp=0 w.dead=true
+   elseif w.x<2 then w.x=2 w.vx=0
+   elseif w.x>253 then w.x=253 w.vx=0
    end
    -- drown once water covers ~80%
    -- of the blob (it's ~6px tall)

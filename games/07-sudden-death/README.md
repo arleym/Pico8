@@ -37,8 +37,15 @@ Same as game 06. New weapon is in the SHOOT-mode weapon cycle
 - **Movement** budget is ~60% of before (`maxbudget=48`); **turning to
   face costs nothing** (so you can always pivot to shoot), and **up
   (+ a held direction) hops** you out of shallow holes.
-- Knockback decays faster in the air, so a blob is less likely to keep
-  sliding off the edge of the world several seconds after a hit.
+- **Heavier grenade.** Bounce restitution dropped (0.5→0.3) plus more
+  ground friction (0.85→0.7), so it thuds down and settles near where
+  it lands instead of skittering across the terrain.
+- **Side walls are solid.** The left/right edges of the 256-wide world
+  no longer kill — a blob knocked or walked into them **clamps** (and
+  stops) instead of silently dying off-screen. Only the **bottom** (a
+  carved-through pit) and **drowning** are lethal now. (Damage/death all
+  run in world coords; the camera is draw-only, so this was a ring-out
+  rule, not a screen↔map mapping bug.)
 
 ## Implementation notes
 - Water is drawn as a lavender flood (13) with a wavy bright surface
