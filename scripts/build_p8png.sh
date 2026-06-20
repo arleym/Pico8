@@ -38,7 +38,10 @@ __lua__
 #include $cart
 gi=_init gdr=_draw gupd=_update60
 local f=0
-function _init() gi() end
+-- #include pulls code only, not __gfx__; load the
+-- real cart's sprite sheet so spr()-based carts
+-- (e.g. 24) capture their sprites in the label.
+function _init() reload(0,0,0x2000,"$cart") gi() end
 function _update60()
  f+=1
  $drive
@@ -96,6 +99,7 @@ build_cart games/20-2048/g2048.p8                    "RLE 20. 2048 (8x8)"       
 build_cart games/21-letter-merge/letter_merge.p8     "RLE 21. Letter Merge"         12 0 "2048 up the alphabet (a+a=b...) so a tile always fits one cell."
 build_cart games/22-never-nuke/never_nuke.p8         "RLE 22. Never Nuke"           24 2 "You run the button that launches every nuke. Your one job: never press it. Press it and the cart locks itself forever."
 build_cart games/23-backrooms-zoom/backrooms_zoom.p8 "RLE 23. Backrooms Bloom 2x"   24 0 "Backrooms Bloom zoomed in 2x: you are a grey alien hunting stick-figure hazmat crews through the yellow halls. Same game, new look."
+build_cart games/24-backrooms-sprites/backrooms_sprites.p8 "RLE 24. Backrooms Bloom 2x (sprites)" 24 0 "Backrooms Bloom 2x with sprite-sheet creatures (animated) instead of code-drawn -- a base for drawing your own. Same game."
 
 printf '</gameList>\n' >> "$GL"
 rm -f _cap.p8 _dist_tmp.p8

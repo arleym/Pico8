@@ -161,4 +161,11 @@
     <image>./images/RLE 23. Backrooms Bloom 2x.png</image>
     <developer>Claude</developer>
   </game>
+  <game>
+    <path>./RLE 24. Backrooms Bloom 2x (sprites).p8.png</path>
+    <name>RLE 24. Backrooms Bloom 2x (sprites)</name>
+    <desc>Backrooms Bloom 2x with sprite-sheet creatures (animated) instead of code-drawn -- a base for drawing your own. Same game.</desc>
+    <image>./images/RLE 24. Backrooms Bloom 2x (sprites).png</image>
+    <developer>Claude</developer>
+  </game>
 </gameList>
