@@ -45,6 +45,11 @@ function _update60()
  t+=1
  if st=="title" then
   if btnp(4) or btnp(5) then
+   sfx(2) st="terms" t=0
+  end
+
+ elseif st=="terms" then
+  if btnp(4) or btnp(5) then
    sfx(2) st="armed" t=0 guard=true
   end
 
@@ -86,6 +91,8 @@ end
 function _draw()
  if st=="title" then
   draw_title()
+ elseif st=="terms" then
+  draw_terms()
  elseif st=="armed" then
   draw_armed()
  elseif st=="boom" then
@@ -117,15 +124,38 @@ function txt(s,y)
  print(s,8,y,6)
 end
 
+-- legalese / consent screen between
+-- the briefing and the button.
+function draw_terms()
+ cls(0)
+ print("** the covenant **",24,8,red)
+ local y=24
+ txt("by pressing the i agree",y) y+=8
+ txt("button below, i enter a",y) y+=8
+ txt("solemn covenant to never",y) y+=8
+ txt("press the nuke button --",y) y+=8
+ txt("no matter how curious i am,",y) y+=8
+ txt("or how pressable it looks.",y) y+=14
+ -- 3d "i agree" button
+ btn3d_rect(34,92,94,108)
+ print("i agree",50,97,dred)
+ if (t\30)%2==0 then
+  print("\142/\151 to agree",36,118,5)
+ end
+end
+
 function draw_armed()
  cls(0)
- -- the giant button, nearly full screen
- draw_bigbutton(64,66,push)
- -- ambient instruction, kept faint
+ -- the big button (a touch smaller now
+ -- to leave room for text around it)
+ draw_bigbutton(64,62,push)
+ -- flashing warning up top
  if (t\45)%2==0 then
   print("do not press",40,3,dred)
  end
- print("hold \142 to launch",30,118,1)
+ -- bottom: either button launches
+ print("press either button",26,114,8)
+ print("to launch all the nukes",18,121,8)
 end
 
 function draw_boom()
@@ -177,23 +207,17 @@ end
 -- a dark-red trefoil engraved on it.
 -- p = press depth (0..4)
 function draw_bigbutton(cx,cy,p)
- local r=58
- local dy=p   -- sinks when pressed
- -- socket shadow
- circfill(cx,cy+6,r+2,0)
- -- base / rim (dark red)
- circfill(cx,cy,r,dred)
- -- domed red face (rises above rim)
- local fy=cy-6+dy
- circfill(cx,fy,r-5,red)
- -- inner shading ring
- circ(cx,fy,r-5,dred)
- -- gloss highlight (top-left)
- if p<2 then
-  oval(cx-30,fy-38,cx-2,fy-18,14)
- end
+ local r=48
+ -- raised dome: the red top sits just
+ -- above the dark-red base, so the rim
+ -- reads as the button's side wall --
+ -- thin at the top, a little wider at
+ -- the bottom. pressing sinks the top.
+ local fy=cy-2+p
+ circfill(cx,cy,r,dred)   -- base / side wall
+ circfill(cx,fy,r-4,red)  -- domed top face
  -- engraved trefoil, dark red
- trefoil(cx,fy,30,dred)
+ trefoil(cx,fy,26,dred)
 end
 
 -- 3d start button (rounded-ish rect)

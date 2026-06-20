@@ -29,6 +29,8 @@ printf '<?xml version="1.0"?>\n<gameList>\n' > "$GL"
 build_cart() { # cart nice capframe isfx desc
   local cart="$1" nice="$2" cap="$3" isfx="$4" desc="$5" drive=""
   [ "$isfx" = "1" ] && drive='btnp=function(b) return f==5 and b==4 end'
+  # isfx=2: press twice (advance two menu screens) e.g. never-nuke
+  [ "$isfx" = "2" ] && drive='btnp=function(b) return (f==5 or f==12) and b==4 end'
   cat > _cap.p8 <<EOF
 pico-8 cartridge // http://www.pico-8.com
 version 42
@@ -92,7 +94,7 @@ build_cart games/18-skill-bowling/skill_bowling.p8   "RLE 18. Skill Bowling"    
 build_cart games/19-drum-pads/drum_pads.p8           "RLE 19. Drum Pads"            12 0 "A grid of pads that play synth drum sounds: kit audition for a future looper."
 build_cart games/20-2048/g2048.p8                    "RLE 20. 2048 (8x8)"           12 0 "An 8x8 take on 2048: slide to merge equal tiles and double them."
 build_cart games/21-letter-merge/letter_merge.p8     "RLE 21. Letter Merge"         12 0 "2048 up the alphabet (a+a=b...) so a tile always fits one cell."
-build_cart games/22-never-nuke/never_nuke.p8         "RLE 22. Never Nuke"           20 1 "You run the button that launches every nuke. Your one job: never press it. Press it and the cart locks itself forever."
+build_cart games/22-never-nuke/never_nuke.p8         "RLE 22. Never Nuke"           24 2 "You run the button that launches every nuke. Your one job: never press it. Press it and the cart locks itself forever."
 build_cart games/23-backrooms-zoom/backrooms_zoom.p8 "RLE 23. Backrooms Bloom 2x"   24 0 "Backrooms Bloom zoomed in 2x: you are a grey alien hunting stick-figure hazmat crews through the yellow halls. Same game, new look."
 
 printf '</gameList>\n' >> "$GL"

@@ -7,10 +7,14 @@ only the not-pressing.
 ## How to play
 1. **Briefing screen** — explains the rules. A 3D red **START** button
    (dark-red lettering). Press ❎/🅾️ to take your post.
-2. **The button** — a giant 3D red/dark-red dome that nearly fills the
-   screen, with a dark-red nuclear trefoil engraved on it. Just… don't
-   press it. That's the whole game.
-3. If you **hold ❎/🅾️**, the button sinks, then: **klaxons**, a
+2. **The covenant** — a legalese consent screen: pressing **I AGREE**
+   binds you to a solemn covenant never to press the nuke button "no
+   matter how curious I am, or how pressable it looks." Press ❎/🅾️.
+3. **The button** — a 3D red/dark-red dome with a dark-red nuclear
+   trefoil engraved on it, **DO NOT PRESS** flashing above and a
+   reminder below that *either button launches all the nukes*. Just…
+   don't press it. That's the whole game.
+4. If you **hold ❎/🅾️**, the button sinks, then: **klaxons**, a
    strobing warning lamp, *"LAUNCH DETECTED"*, and **game over**.
 
 ## One press, forever — the "spent launcher"
