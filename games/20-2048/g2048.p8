@@ -33,7 +33,7 @@ function start()
  best=dget(bigboard and 1 or 0)
  grid={}
  for i=0,n*n-1 do grid[i]=0 end
- score=0 over=false cheated=false
+ score=0 over=false cheated=false cheats=0
  addtile() addtile()
 end
 
@@ -152,7 +152,7 @@ end
 -- top-left corner (biggest at corner,
 -- smallest/zeros furthest away).
 function cheat_resort()
- cheated=true
+ cheated=true cheats+=1
  local vals={}
  for i=0,n*n-1 do add(vals,grid[i]) end
  sortdesc(vals)
@@ -268,7 +268,7 @@ function _draw()
  print("2048  "..n.."x"..n,2,2,7)
  print("\151menu",102,2,5)
  if cheated then
-  print("cheat!",2,9,8)
+  print("cheat! x"..cheats,2,9,8)
  else
   print("score "..score,2,9,6)
   print("best "..best,88,9,6)

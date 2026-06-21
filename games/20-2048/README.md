@@ -37,8 +37,9 @@ tiles merge and double.
   radiating from the top-left corner (biggest at the corner, smallest /
   empty furthest away).
 
-Using the cheat **hides the score** (shown as `cheat!`) for the rest of
-that game, and a cheated run can never set a new best.
+Using the cheat **hides the score** (the header shows `cheat! xN`, a
+count of how many times you've cheated this game) for the rest of that
+game, and a cheated run can never set a new best.
 
 ## Notes
 PICO-8 numbers cap near 32767 — go past it and an integer **wraps to a
