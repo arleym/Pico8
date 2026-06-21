@@ -134,10 +134,10 @@
         <developer>Claude</developer>
     </game>
     <game>
-        <path>./RLE 20. 2048 (8x8).p8.png</path>
-        <name>RLE 20. 2048 (8x8)</name>
-        <desc>An 8x8 take on 2048: slide to merge equal tiles and double them.</desc>
-        <image>./images/RLE 20. 2048 (8x8).png</image>
+        <path>./RLE 20. 2048.p8.png</path>
+        <name>RLE 20. 2048</name>
+        <desc>2048 with a 4x4 or 8x8 board: slide to merge equal tiles and double them.</desc>
+        <image>./images/RLE 20. 2048.png</image>
         <developer>Claude</developer>
     </game>
     <game>

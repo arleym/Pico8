@@ -95,7 +95,7 @@ build_cart games/16-bowling/bowling.p8               "RLE 16. Ridiculous Bowling
 build_cart games/17-backrooms-lab/backrooms_lab.p8   "RLE 17. Backrooms Lab"        12 0 "A viewer for the Backrooms cast: bigger, more humanoid hazmat designs."
 build_cart games/18-skill-bowling/skill_bowling.p8   "RLE 18. Skill Bowling"        12 0 "Bowling with a timed sweeping aim and a power sweet-spot; chain-react the rack."
 build_cart games/19-drum-pads/drum_pads.p8           "RLE 19. Drum Pads"            12 0 "A grid of pads that play synth drum sounds: kit audition for a future looper."
-build_cart games/20-2048/g2048.p8                    "RLE 20. 2048 (8x8)"           12 0 "An 8x8 take on 2048: slide to merge equal tiles and double them."
+build_cart games/20-2048/g2048.p8                    "RLE 20. 2048"                 12 0 "2048 with a 4x4 or 8x8 board: slide to merge equal tiles and double them."
 build_cart games/21-letter-merge/letter_merge.p8     "RLE 21. Letter Merge"         12 0 "2048 up the alphabet (a+a=b...) so a tile always fits one cell."
 build_cart games/22-never-nuke/never_nuke.p8         "RLE 22. Never Nuke"           24 2 "You run the button that launches every nuke. Your one job: never press it. Press it and the cart locks itself forever."
 build_cart games/23-backrooms-zoom/backrooms_zoom.p8 "RLE 23. Backrooms Bloom 2x"   24 0 "Backrooms Bloom zoomed in 2x: you are a grey alien hunting stick-figure hazmat crews through the yellow halls. Same game, new look."
