@@ -159,7 +159,7 @@ end
 
 function _update60()
  if state=="title" then
-  if btnp(0) or btnp(1) then
+  if btnp(0) or btnp(1) or btnp(2) or btnp(3) then
    vs_ai=not vs_ai
   end
   if btnp(4) or btnp(5) then

@@ -71,7 +71,7 @@ end
 function _update60()
  upd_fx()
  if state=="title" then
-  if btnp(0) or btnp(1) then infinite=not infinite end
+  if btnp(0) or btnp(1) or btnp(2) or btnp(3) then infinite=not infinite end
   if btnp(4) or btnp(5) then start() end
   return
  end

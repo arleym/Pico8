@@ -30,7 +30,7 @@ complete, playable `.p8` cart with its own README.
 | 17 | [Backrooms Character Lab](games/17-backrooms-lab/) | A viewer exploring bigger, more humanoid hazmat-crew designs vs the in-game glyphs. |
 | 18 | [Skill Bowling](games/18-skill-bowling/) | Bowling fork: timed sweeping aim + a power sweet-spot, momentum pin physics, 105-pin triangle. |
 | 19 | [Drum Pads](games/19-drum-pads/) | A grid of synth-drum pads — looper prototype step 1, to audition the kit. |
-| 20 | [2048 (8x8)](games/20-2048/) | The slide-and-merge puzzle on a big 8×8 board (overflow-safe number labels). |
+| 20 | [2048](games/20-2048/) | The slide-and-merge puzzle; pick a classic 4×4 or a big 8×8 board at the start (overflow-safe number labels). |
 | 21 | [Letter Merge](games/21-letter-merge/) | 2048 up the alphabet (A+A=B…) so every tile fits one cell. |
 | 22 | [Never Nuke](games/22-never-nuke/) | One job: never press the giant 3D nuke button. Press it and the cart locks itself *forever* via `cartdata` — one play per install. |
 | 23 | [Backrooms Bloom 2×](games/23-backrooms-zoom/) | Backrooms Bloom zoomed in 2× (16px tiles); you're a grey ET alien hunting stick-figure hazmat humans. Same game, new look (creatures drawn in code). |
